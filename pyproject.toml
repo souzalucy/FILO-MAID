@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "specmat"
+version = "1.0.0a1"
+description = "Representacao estruturada e esparsa por homologos, fusao aglomerativa e modelos filogeneticos por embeddings"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+native = ["numba>=0.60"]
+
+[project.scripts]
+specmat-gui = "specmat.launcher:main"
+
+[tool.setuptools.packages.find]
+include = ["specmat*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"

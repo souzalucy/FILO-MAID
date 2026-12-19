@@ -1,0 +1,52 @@
+specmat — aplicativo Windows
+=============================
+
+Versão alpha 1.0
+
+Como abrir
+----------
+1. Extraia o arquivo specmat-windows.zip.
+2. Execute specmat.exe (duplo clique).
+3. O navegador padrão abre a interface local em http://127.0.0.1:<porta>.
+4. Se o navegador não abrir, use o botão "Abrir no navegador" na janela do
+   specmat ou copie o link exibido.
+5. Feche a janela do specmat para encerrar o servidor local.
+
+Não precisa instalar Python, navegador específico ou acessar a internet.
+O aplicativo roda um servidor apenas em 127.0.0.1 (máquina local).
+
+Manual completo: consulte MANUAL_USUARIO_ALPHA_1.0.html (ou o .md) na pasta
+do aplicativo. Ele traz o passo a passo detalhado, formatos de dados,
+explicação dos modelos, exemplos e solução de problemas.
+
+Novidades desta versão
+----------------------
+- Aba "Logs da reconstrução": histórico detalhado da fusão ou da busca
+  filogenética (MCMC/ML), com log-verossimilhança, suporte e consenso.
+- Aba "Time-lapse (5 s)": construção da árvore quadro a quadro a cada
+  5 segundos, com Reproduzir/Pausar e Reiniciar.
+- Modelos A (CTMC) e B (Brownian/OU), busca MCMC/ML, metadados de relação
+  dos estados e encoder geométrico por sujeito.
+
+Primeiro teste
+--------------
+Na interface, escolha o arquivo:
+
+    dados\homologos_matriz_presenca.csv
+
+Os valores padrão já usam o modelo A (CTMC), MCMC + parallel tempering e os
+metadados de relação dos estados revisados (homologos_relacoes_estados.csv).
+Clique em "Gerar árvore" e aguarde alguns segundos.
+
+Outros dados de exemplo em dados\
+--------------------------------
+- homologos_matriz_presenca.csv: matriz espécie x homólogo.
+- homologos_frases_para_embedding.csv: formato longo com sujeitos,
+  predicados e frases.
+- homologos_relacoes_estados.csv: metadados de relação dos estados
+  (exclusive/ordered/continuous). Você pode editar e enviar na interface.
+- homologos_relacoes_estados_NOTES.md: justificativa das classificações.
+
+Observação: o Windows pode exibir o aviso SmartScreen em executáveis sem
+assinatura digital. Use "Mais informações" > "Executar assim mesmo" se
+confiar na origem do arquivo.

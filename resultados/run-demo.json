@@ -1,0 +1,99 @@
+{
+  "input": {
+    "n": 8,
+    "H": 10,
+    "e": 4,
+    "components": 42,
+    "species_labels": null,
+    "sizes": {
+      "n": 8,
+      "H": 10,
+      "e": 4,
+      "capacity": 12,
+      "components": 42,
+      "vector_bytes": 1344,
+      "mask_bytes": 16,
+      "dense_pair_bytes": 1728,
+      "pair_storage": "dense",
+      "memory_budget_mb": 2048.0
+    }
+  },
+  "result": {
+    "history": [
+      {
+        "round": 1,
+        "triple": [
+          0,
+          1,
+          6
+        ],
+        "new_id": 8,
+        "score": 5.153841144695446,
+        "geo": 4.653841144695446,
+        "ordinal": 1.0,
+        "n_alive_after": 6
+      },
+      {
+        "round": 2,
+        "triple": [
+          2,
+          3,
+          8
+        ],
+        "new_id": 9,
+        "score": 4.5762333004020554,
+        "geo": 4.0762333004020554,
+        "ordinal": 1.0,
+        "n_alive_after": 4
+      },
+      {
+        "round": 3,
+        "triple": [
+          4,
+          7,
+          9
+        ],
+        "new_id": 10,
+        "score": 4.2648123309229895,
+        "geo": 3.764812330922989,
+        "ordinal": 1.0,
+        "n_alive_after": 2
+      }
+    ],
+    "alive": [
+      5,
+      10
+    ],
+    "stopped": "alive<3",
+    "stats": {
+      "rounds": 3,
+      "initial_candidates": 56,
+      "n_evaluations": 69,
+      "heap_peak": 65,
+      "heap_compactions": 0,
+      "pair_storage": "dense",
+      "ordinal_backend": "numba",
+      "elapsed_s": 0.7459283997304738
+    },
+    "config": {
+      "min_shared": 3,
+      "min_pair_shared": 3,
+      "mask_policy": "union",
+      "fusion": "centroid",
+      "ordinal_reducer": "pca_axis",
+      "ordinal_iters": 10,
+      "ordinal_scorer": "strict_fraction",
+      "lam": 0.5,
+      "geo_score": "log_volume",
+      "geo_eps": 1e-12,
+      "geo_transform": "pairwise_sum",
+      "pair_storage": "dense",
+      "memory_budget_mb": 2048.0,
+      "pair_block_rows": 512,
+      "heap_cleanup_threshold": 200000,
+      "backend": "auto",
+      "seed": 7,
+      "verbose": false
+    }
+  }
+}

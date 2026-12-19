@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>specmat — árvores filogenéticas por embeddings</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>specmat</h1>
+        <p>Envie a matriz de caracteres (ou CSV de frases) e construa a árvore pela fusão aglomerativa ou pelos modelos filogenéticos A/B baseados em embeddings.</p>
+      </div>
+      <span class="pill">representação esparsa por homólogos · alpha 1.0</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <form id="run-form" novalidate>
+        <div class="field">
+          <label for="csv-file">Arquivo CSV</label>
+          <input id="csv-file" name="csv-file" type="file" accept=".csv,text/csv" required>
+          <p class="hint">
+            <strong>Matriz:</strong> primeira coluna = espécie; demais colunas = homólogos;
+            células com estado (<code>0</code>, <code>1</code>, <code>0|1</code>) ou vazias.
+            <strong>Longo:</strong> <code>species,homologue,state,phrase[,weight]</code>; para os
+            modelos A/B a coluna <code>state</code> é obrigatória. A matriz usa o dicionário
+            embutido de sujeitos/predicados/frases.
+          </p>
+        </div>
+
+        <div class="grid">
+          <label>método
+            <select id="model">
+              <option value="ctmc" selected>A — CTMC com taxas dos embeddings</option>
+              <option value="bm">B — Movimento browniano nos embeddings</option>
+              <option value="ou">B — Ornstein–Uhlenbeck nos embeddings</option>
+              <option value="fusion">Fusão aglomerativa (legado)</option>
+            </select>
+          </label>
+          <label>dimensão do embedding
+            <input id="embed_dim" type="number" min="4" max="2048" value="128">
+          </label>
+          <label>seed
+            <input id="seed" type="number" value="0">
+          </label>
+        </div>
+
+        <fieldset id="geometry-options" class="option-group">
+          <legend>Codificação geométrica dos estados (A/B)</legend>
+          <div class="field">
+            <label for="relations-file">Metadados de relação dos estados (opcional)</label>
+            <input id="relations-file" type="file" accept=".csv,text/csv">
+            <p class="hint">
+              CSV com colunas <code>homologue,relation[,states]</code>, onde
+              <code>relation</code> é <code>exclusive</code>, <code>ordered</code> ou
+              <code>continuous</code>; <code>states</code> é a ordem separada por
+              <code>|</code>. Sem arquivo, pode-se usar as relações padrão do projeto
+              ou a relação padrão escolhida abaixo.
+            </p>
+          </div>
+          <div class="grid">
+            <label>relação padrão
+              <select id="default_relation">
+                <option value="exclusive" selected>exclusive (predicados ortogonais)</option>
+                <option value="ordered">ordered (reta ordenada)</option>
+                <option value="continuous">continuous (simplex de distância máxima)</option>
+              </select>
+            </label>
+            <label>normas dos predicados
+              <select id="geometry_norm_policy">
+                <option value="semantic" selected>semantic (derivadas do texto)</option>
+                <option value="uniform">uniform (geometria pura)</option>
+              </select>
+            </label>
+            <label>dimensão das features textuais
+              <input id="geometry_feature_dim" type="number" min="16" max="4096" value="512">
+            </label>
+          </div>
+          <label class="inline-check">
+            <input id="use_default_relations" type="checkbox" checked>
+            usar as relações padrão do projeto (`homologos_relacoes_estados.csv`) quando nenhum arquivo for enviado
+          </label>
+        </fieldset>
+
+        <fieldset id="ctmc-options" class="option-group">
+          <legend>Modelo A — CTMC sobre estados</legend>
+          <div class="grid">
+            <label>kernel de transição
+              <select id="ctmc_kernel">
+                <option value="gaussian" selected>gaussian (distância entre embeddings)</option>
+                <option value="uniform">uniform (taxas iguais)</option>
+              </select>
+            </label>
+            <label>sigma do kernel
+              <input id="ctmc_sigma" type="number" min="0.01" step="any" value="1.0">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset id="continuous-options" class="option-group">
+          <legend>Modelo B — traço contínuo nos embeddings</legend>
+          <div class="grid">
+            <label>alpha do OU (usado no modelo OU)
+              <input id="ou_alpha" type="number" min="0.001" step="any" value="0.1">
+            </label>
+            <label>combinações máximas de polimorfismo
+              <input id="max_state_combinations" type="number" min="1" value="64">
+            </label>
+          </div>
+          <p class="hint">O processo é escolhido no campo “método”: BM (movimento browniano) ou OU (Ornstein–Uhlenbeck).</p>
+        </fieldset>
+
+        <fieldset id="search-options" class="option-group">
+          <legend>Busca no espaço de árvores</legend>
+          <div class="grid">
+            <label>estratégia
+              <select id="search">
+                <option value="mcmc" selected>MCMC + parallel tempering</option>
+                <option value="ml">Máxima verossimilhança + simulated annealing</option>
+              </select>
+            </label>
+            <label>comprimento inicial dos ramos
+              <input id="initial_branch_length" type="number" min="0.0001" step="any" value="0.1">
+            </label>
+            <label>passo (log) de proposta de ramo
+              <input id="branch_sigma" type="number" min="0.01" step="any" value="0.3">
+            </label>
+            <label>desvio da prior de comprimentos
+              <input id="branch_prior_sd" type="number" min="0" step="0.25" value="2.0">
+            </label>
+          </div>
+
+          <div id="mcmc-options" class="grid">
+            <label>passos MCMC
+              <input id="mcmc_steps" type="number" min="1" value="200">
+            </label>
+            <label>burn-in
+              <input id="mcmc_burnin" type="number" min="0" value="50">
+            </label>
+            <label>temperaturas
+              <input id="mcmc_temps" type="number" min="1" value="2">
+            </label>
+            <label>beta mínimo
+              <input id="mcmc_temp_min" type="number" min="0.01" max="1" step="any" value="0.25">
+            </label>
+            <label>troca a cada
+              <input id="mcmc_swap_every" type="number" min="1" value="5">
+            </label>
+            <label>amostra a cada
+              <input id="mcmc_sample_every" type="number" min="1" value="5">
+            </label>
+            <label>prob. NNI
+              <input id="mcmc_nni_prob" type="number" min="0" max="1" step="0.05" value="0.3">
+            </label>
+            <label>prob. SPR
+              <input id="mcmc_spr_prob" type="number" min="0" max="1" step="0.05" value="0.2">
+            </label>
+          </div>
+
+          <div id="ml-options" class="grid" hidden>
+            <label>reinícios
+              <input id="ml_restarts" type="number" min="1" value="2">
+            </label>
+            <label>iterações por reinício
+              <input id="ml_iterations" type="number" min="1" value="150">
+            </label>
+            <label>temperatura inicial
+              <input id="ml_temperature_start" type="number" min="0.001" step="any" value="0.5">
+            </label>
+            <label>temperatura final
+              <input id="ml_temperature_end" type="number" min="0.00001" step="any" value="0.001">
+            </label>
+            <label>varreduras de ramo
+              <input id="ml_branch_sweeps" type="number" min="0" value="1">
+            </label>
+            <label>bootstrap (replicatas)
+              <input id="bootstrap_replicates" type="number" min="0" value="0">
+            </label>
+            <label>reinícios bootstrap
+              <input id="bootstrap_restarts" type="number" min="1" value="1">
+            </label>
+            <label>iterações bootstrap
+              <input id="bootstrap_iterations" type="number" min="1" value="60">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset id="fusion-options" class="option-group" hidden>
+          <legend>Fusão aglomerativa (legado)</legend>
+          <div class="grid">
+            <label>polimorfismo
+              <select id="polymorphism">
+                <option value="distribution" selected>distribution (discreto + pesos)</option>
+                <option value="mean">mean (intermediário)</option>
+                <option value="missing">missing</option>
+                <option value="error">error</option>
+              </select>
+            </label>
+            <label>min_shared
+              <input id="min_shared" type="number" min="1" value="3">
+            </label>
+            <label>min_pair_shared
+              <input id="min_pair_shared" type="number" min="1" value="3">
+            </label>
+            <label>máscara
+              <select id="mask_policy">
+                <option value="union">union</option>
+                <option value="intersection">intersection</option>
+              </select>
+            </label>
+            <label>fusão
+              <select id="fusion">
+                <option value="centroid">centroid</option>
+                <option value="medoid">medoid</option>
+              </select>
+            </label>
+            <label>redução ordinal
+              <select id="ordinal_reducer">
+                <option value="pca_axis">pca_axis</option>
+                <option value="centroid">centroid</option>
+                <option value="projection">projection</option>
+              </select>
+            </label>
+            <label>scorer ordinal
+              <select id="ordinal_scorer">
+                <option value="strict_fraction">strict_fraction</option>
+                <option value="dominance">dominance</option>
+              </select>
+            </label>
+            <label>λ (peso do ordinal)
+              <input id="lam" type="number" step="any" min="0" value="0.5">
+            </label>
+            <label>max_rounds (opcional)
+              <input id="max_rounds" type="number" min="1" placeholder="todos">
+            </label>
+            <label>backend
+              <select id="backend">
+                <option value="auto">auto</option>
+                <option value="numpy">numpy</option>
+                <option value="numba">numba</option>
+              </select>
+            </label>
+            <label>pair_storage
+              <select id="pair_storage">
+                <option value="auto">auto</option>
+                <option value="dense">dense</option>
+                <option value="sparse">sparse</option>
+              </select>
+            </label>
+          </div>
+          <details class="advanced">
+            <summary>Dados ausentes / opções avançadas da fusão</summary>
+            <div class="grid">
+              <label>missing_policy
+                <select id="missing_policy">
+                  <option value="available">available</option>
+                  <option value="penalize">penalize</option>
+                </select>
+              </label>
+              <label>missing_penalty
+                <input id="missing_penalty" type="number" step="any" min="0" value="0">
+              </label>
+              <label>min_overlap
+                <input id="min_overlap" type="number" step="any" min="0" max="1" value="0">
+              </label>
+              <label>overlap_mode
+                <select id="overlap_mode">
+                  <option value="pair_jaccard_mean">pair_jaccard_mean</option>
+                  <option value="triple_jaccard">triple_jaccard</option>
+                </select>
+              </label>
+            </div>
+          </details>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" id="run-btn">Gerar árvore</button>
+          <span id="status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <section id="results" hidden>
+      <div id="summary" class="summary"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 id="tree-title">Árvore de fusões</h2>
+          <div class="tree-tools">
+            <label for="tree-view">Árvore exibida</label>
+            <select id="tree-view" disabled>
+              <option value="best">Melhor árvore</option>
+            </select>
+            <label for="root-select">Enraizar no táxon (outgroup)</label>
+            <select id="root-select" disabled>
+              <option value="">Raiz original</option>
+            </select>
+            <button id="download-json" type="button" class="secondary">Baixar JSON</button>
+          </div>
+        </div>
+        <div class="tab-bar" role="tablist" aria-label="Visões da reconstrução">
+          <button type="button" class="tab-button active" data-tab="tree" role="tab" aria-selected="true">Árvore</button>
+          <button type="button" class="tab-button" data-tab="logs" role="tab" aria-selected="false">Logs da reconstrução</button>
+          <button type="button" class="tab-button" data-tab="timeline" role="tab" aria-selected="false">Time-lapse (5 s)</button>
+        </div>
+
+        <div id="panel-tree" class="tab-panel">
+          <p id="parsimony-info" class="hint"></p>
+          <div id="tree-container" class="tree-wrap"></div>
+          <p class="hint">Ramos mostram até 3 transições; as demais ficam no tooltip e na tabela abaixo.</p>
+          <details class="branch-details">
+            <summary>Transições por ramo (parsimônia de Fitch/Sankoff)</summary>
+            <div id="branch-table"></div>
+          </details>
+          <details class="branch-details" id="search-details" hidden>
+            <summary>Detalhes da busca e do modelo</summary>
+            <div id="search-info"></div>
+          </details>
+        </div>
+
+        <div id="panel-logs" class="tab-panel" hidden>
+          <div class="logs-wrap"><pre id="logs-content"></pre></div>
+        </div>
+
+        <div id="panel-timeline" class="tab-panel" hidden>
+          <div class="timeline-controls">
+            <button type="button" id="timeline-toggle" class="secondary">Reproduzir</button>
+            <button type="button" id="timeline-restart" class="secondary">Reiniciar</button>
+            <span id="timeline-caption" class="hint"></span>
+          </div>
+          <div id="timeline-container" class="tree-wrap"></div>
+        </div>
+      </div>
+
+      <div class="card" id="history-card">
+        <h2>Fusões selecionadas</h2>
+        <div class="table-wrap">
+          <table id="history-table">
+            <thead>
+              <tr>
+                <th>Rodada</th>
+                <th>Tripla</th>
+                <th>Novo nó</th>
+                <th>Score (média)</th>
+                <th>Desvio</th>
+                <th>Geo</th>
+                <th>Ordinal</th>
+                <th>Sobreposição</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

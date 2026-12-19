@@ -1,0 +1,1914 @@
+{
+  "input": {
+    "n": 12,
+    "H": 12,
+    "e": 4
+  },
+  "grid": {
+    "lam": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "min_shared": [
+      3,
+      4
+    ],
+    "ordinal_reducer": [
+      "pca_axis",
+      "centroid"
+    ],
+    "ordinal_scorer": [
+      "strict_fraction",
+      "dominance"
+    ],
+    "mask_policy": [
+      "union"
+    ],
+    "fusion": [
+      "centroid"
+    ]
+  },
+  "sensitivity": {
+    "baseline": {
+      "config": {
+        "min_shared": 3,
+        "min_pair_shared": 3,
+        "mask_policy": "union",
+        "fusion": "centroid",
+        "ordinal_reducer": "pca_axis",
+        "ordinal_iters": 10,
+        "ordinal_scorer": "strict_fraction",
+        "lam": 0.5,
+        "geo_score": "log_volume",
+        "geo_eps": 1e-12,
+        "geo_transform": "pairwise_sum",
+        "pair_storage": "dense",
+        "memory_budget_mb": 2048.0,
+        "pair_block_rows": 512,
+        "heap_cleanup_threshold": 200000,
+        "backend": "auto",
+        "seed": 7,
+        "verbose": false
+      },
+      "summary": {
+        "stopped": "alive<3",
+        "rounds": 5,
+        "alive": [
+          3,
+          16
+        ],
+        "history": [
+          {
+            "triple": [
+              0,
+              6,
+              9
+            ],
+            "new_id": 12,
+            "score": 5.751474780341854
+          },
+          {
+            "triple": [
+              5,
+              8,
+              12
+            ],
+            "new_id": 13,
+            "score": 5.44423641445053
+          },
+          {
+            "triple": [
+              1,
+              2,
+              10
+            ],
+            "new_id": 14,
+            "score": 5.148606371276364
+          },
+          {
+            "triple": [
+              11,
+              13,
+              14
+            ],
+            "new_id": 15,
+            "score": 4.862266428836018
+          },
+          {
+            "triple": [
+              4,
+              7,
+              15
+            ],
+            "new_id": 16,
+            "score": 4.323277191124167
+          }
+        ],
+        "n_evaluations": 290
+      }
+    },
+    "variants": [
+      {
+        "params": {
+          "lam": 0.0,
+          "min_shared": 3,
+          "ordinal_reducer": "pca_axis",
+          "ordinal_scorer": "strict_fraction",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 3
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            3,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                0,
+                6,
+                9
+              ],
+              "new_id": 12,
+              "score": 5.251474780341854
+            },
+            {
+              "triple": [
+                5,
+                8,
+                12
+              ],
+              "new_id": 13,
+              "score": 4.94423641445053
+            },
+            {
+              "triple": [
+                1,
+                2,
+                10
+              ],
+              "new_id": 14,
+              "score": 4.648606371276364
+            },
+            {
+              "triple": [
+                11,
+                13,
+                14
+              ],
+              "new_id": 15,
+              "score": 4.362266428836018
+            },
+            {
+              "triple": [
+                4,
+                7,
+                15
+              ],
+              "new_id": 16,
+              "score": 3.823277191124167
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 5,
+          "agreement_rounds": 1.0,
+          "triple_set_jaccard": 1.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 0.0,
+          "min_shared": 3,
+          "ordinal_reducer": "pca_axis",
+          "ordinal_scorer": "dominance",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 3
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            3,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                0,
+                6,
+                9
+              ],
+              "new_id": 12,
+              "score": 5.251474780341854
+            },
+            {
+              "triple": [
+                5,
+                8,
+                12
+              ],
+              "new_id": 13,
+              "score": 4.94423641445053
+            },
+            {
+              "triple": [
+                1,
+                2,
+                10
+              ],
+              "new_id": 14,
+              "score": 4.648606371276364
+            },
+            {
+              "triple": [
+                11,
+                13,
+                14
+              ],
+              "new_id": 15,
+              "score": 4.362266428836018
+            },
+            {
+              "triple": [
+                4,
+                7,
+                15
+              ],
+              "new_id": 16,
+              "score": 3.823277191124167
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 5,
+          "agreement_rounds": 1.0,
+          "triple_set_jaccard": 1.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 0.0,
+          "min_shared": 3,
+          "ordinal_reducer": "centroid",
+          "ordinal_scorer": "strict_fraction",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 3
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            3,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                0,
+                6,
+                9
+              ],
+              "new_id": 12,
+              "score": 5.251474780341854
+            },
+            {
+              "triple": [
+                5,
+                8,
+                12
+              ],
+              "new_id": 13,
+              "score": 4.94423641445053
+            },
+            {
+              "triple": [
+                1,
+                2,
+                10
+              ],
+              "new_id": 14,
+              "score": 4.648606371276364
+            },
+            {
+              "triple": [
+                11,
+                13,
+                14
+              ],
+              "new_id": 15,
+              "score": 4.362266428836018
+            },
+            {
+              "triple": [
+                4,
+                7,
+                15
+              ],
+              "new_id": 16,
+              "score": 3.823277191124167
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 5,
+          "agreement_rounds": 1.0,
+          "triple_set_jaccard": 1.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 0.0,
+          "min_shared": 3,
+          "ordinal_reducer": "centroid",
+          "ordinal_scorer": "dominance",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 3
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            3,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                0,
+                6,
+                9
+              ],
+              "new_id": 12,
+              "score": 5.251474780341854
+            },
+            {
+              "triple": [
+                5,
+                8,
+                12
+              ],
+              "new_id": 13,
+              "score": 4.94423641445053
+            },
+            {
+              "triple": [
+                1,
+                2,
+                10
+              ],
+              "new_id": 14,
+              "score": 4.648606371276364
+            },
+            {
+              "triple": [
+                11,
+                13,
+                14
+              ],
+              "new_id": 15,
+              "score": 4.362266428836018
+            },
+            {
+              "triple": [
+                4,
+                7,
+                15
+              ],
+              "new_id": 16,
+              "score": 3.823277191124167
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 5,
+          "agreement_rounds": 1.0,
+          "triple_set_jaccard": 1.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 0.0,
+          "min_shared": 4,
+          "ordinal_reducer": "pca_axis",
+          "ordinal_scorer": "strict_fraction",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 4
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            3,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                0,
+                6,
+                9
+              ],
+              "new_id": 12,
+              "score": 5.251474780341854
+            },
+            {
+              "triple": [
+                5,
+                8,
+                12
+              ],
+              "new_id": 13,
+              "score": 4.94423641445053
+            },
+            {
+              "triple": [
+                1,
+                2,
+                10
+              ],
+              "new_id": 14,
+              "score": 4.648606371276364
+            },
+            {
+              "triple": [
+                11,
+                13,
+                14
+              ],
+              "new_id": 15,
+              "score": 4.362266428836018
+            },
+            {
+              "triple": [
+                4,
+                7,
+                15
+              ],
+              "new_id": 16,
+              "score": 3.823277191124167
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 5,
+          "agreement_rounds": 1.0,
+          "triple_set_jaccard": 1.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 0.0,
+          "min_shared": 4,
+          "ordinal_reducer": "pca_axis",
+          "ordinal_scorer": "dominance",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 4
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            3,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                0,
+                6,
+                9
+              ],
+              "new_id": 12,
+              "score": 5.251474780341854
+            },
+            {
+              "triple": [
+                5,
+                8,
+                12
+              ],
+              "new_id": 13,
+              "score": 4.94423641445053
+            },
+            {
+              "triple": [
+                1,
+                2,
+                10
+              ],
+              "new_id": 14,
+              "score": 4.648606371276364
+            },
+            {
+              "triple": [
+                11,
+                13,
+                14
+              ],
+              "new_id": 15,
+              "score": 4.362266428836018
+            },
+            {
+              "triple": [
+                4,
+                7,
+                15
+              ],
+              "new_id": 16,
+              "score": 3.823277191124167
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 5,
+          "agreement_rounds": 1.0,
+          "triple_set_jaccard": 1.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 0.0,
+          "min_shared": 4,
+          "ordinal_reducer": "centroid",
+          "ordinal_scorer": "strict_fraction",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 4
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            3,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                0,
+                6,
+                9
+              ],
+              "new_id": 12,
+              "score": 5.251474780341854
+            },
+            {
+              "triple": [
+                5,
+                8,
+                12
+              ],
+              "new_id": 13,
+              "score": 4.94423641445053
+            },
+            {
+              "triple": [
+                1,
+                2,
+                10
+              ],
+              "new_id": 14,
+              "score": 4.648606371276364
+            },
+            {
+              "triple": [
+                11,
+                13,
+                14
+              ],
+              "new_id": 15,
+              "score": 4.362266428836018
+            },
+            {
+              "triple": [
+                4,
+                7,
+                15
+              ],
+              "new_id": 16,
+              "score": 3.823277191124167
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 5,
+          "agreement_rounds": 1.0,
+          "triple_set_jaccard": 1.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 0.0,
+          "min_shared": 4,
+          "ordinal_reducer": "centroid",
+          "ordinal_scorer": "dominance",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 4
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            3,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                0,
+                6,
+                9
+              ],
+              "new_id": 12,
+              "score": 5.251474780341854
+            },
+            {
+              "triple": [
+                5,
+                8,
+                12
+              ],
+              "new_id": 13,
+              "score": 4.94423641445053
+            },
+            {
+              "triple": [
+                1,
+                2,
+                10
+              ],
+              "new_id": 14,
+              "score": 4.648606371276364
+            },
+            {
+              "triple": [
+                11,
+                13,
+                14
+              ],
+              "new_id": 15,
+              "score": 4.362266428836018
+            },
+            {
+              "triple": [
+                4,
+                7,
+                15
+              ],
+              "new_id": 16,
+              "score": 3.823277191124167
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 5,
+          "agreement_rounds": 1.0,
+          "triple_set_jaccard": 1.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 0.5,
+          "min_shared": 3,
+          "ordinal_reducer": "pca_axis",
+          "ordinal_scorer": "strict_fraction",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 3
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            3,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                0,
+                6,
+                9
+              ],
+              "new_id": 12,
+              "score": 5.751474780341854
+            },
+            {
+              "triple": [
+                5,
+                8,
+                12
+              ],
+              "new_id": 13,
+              "score": 5.44423641445053
+            },
+            {
+              "triple": [
+                1,
+                2,
+                10
+              ],
+              "new_id": 14,
+              "score": 5.148606371276364
+            },
+            {
+              "triple": [
+                11,
+                13,
+                14
+              ],
+              "new_id": 15,
+              "score": 4.862266428836018
+            },
+            {
+              "triple": [
+                4,
+                7,
+                15
+              ],
+              "new_id": 16,
+              "score": 4.323277191124167
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 5,
+          "agreement_rounds": 1.0,
+          "triple_set_jaccard": 1.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 0.5,
+          "min_shared": 3,
+          "ordinal_reducer": "pca_axis",
+          "ordinal_scorer": "dominance",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 3
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            15,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                0,
+                1,
+                6
+              ],
+              "new_id": 12,
+              "score": 5.53327494064753
+            },
+            {
+              "triple": [
+                5,
+                8,
+                9
+              ],
+              "new_id": 13,
+              "score": 5.159410994090179
+            },
+            {
+              "triple": [
+                2,
+                10,
+                12
+              ],
+              "new_id": 14,
+              "score": 4.92632412642781
+            },
+            {
+              "triple": [
+                7,
+                13,
+                14
+              ],
+              "new_id": 15,
+              "score": 4.389530010196185
+            },
+            {
+              "triple": [
+                3,
+                4,
+                11
+              ],
+              "new_id": 16,
+              "score": 3.772584918082902
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 0,
+          "agreement_rounds": 0.0,
+          "triple_set_jaccard": 0.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 0.5,
+          "min_shared": 3,
+          "ordinal_reducer": "centroid",
+          "ordinal_scorer": "strict_fraction",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 3
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            3,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                0,
+                6,
+                9
+              ],
+              "new_id": 12,
+              "score": 5.751474780341854
+            },
+            {
+              "triple": [
+                5,
+                8,
+                12
+              ],
+              "new_id": 13,
+              "score": 5.44423641445053
+            },
+            {
+              "triple": [
+                1,
+                2,
+                10
+              ],
+              "new_id": 14,
+              "score": 5.148606371276364
+            },
+            {
+              "triple": [
+                11,
+                13,
+                14
+              ],
+              "new_id": 15,
+              "score": 4.862266428836018
+            },
+            {
+              "triple": [
+                4,
+                7,
+                15
+              ],
+              "new_id": 16,
+              "score": 4.323277191124167
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 5,
+          "agreement_rounds": 1.0,
+          "triple_set_jaccard": 1.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 0.5,
+          "min_shared": 3,
+          "ordinal_reducer": "centroid",
+          "ordinal_scorer": "dominance",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 3
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            15,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                6,
+                8,
+                9
+              ],
+              "new_id": 12,
+              "score": 5.463217596829811
+            },
+            {
+              "triple": [
+                0,
+                1,
+                12
+              ],
+              "new_id": 13,
+              "score": 5.229537142576739
+            },
+            {
+              "triple": [
+                2,
+                10,
+                13
+              ],
+              "new_id": 14,
+              "score": 5.036104260259191
+            },
+            {
+              "triple": [
+                4,
+                5,
+                14
+              ],
+              "new_id": 15,
+              "score": 4.793476852050415
+            },
+            {
+              "triple": [
+                3,
+                7,
+                11
+              ],
+              "new_id": 16,
+              "score": 3.988467854280617
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 0,
+          "agreement_rounds": 0.0,
+          "triple_set_jaccard": 0.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 0.5,
+          "min_shared": 4,
+          "ordinal_reducer": "pca_axis",
+          "ordinal_scorer": "strict_fraction",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 4
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            3,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                0,
+                6,
+                9
+              ],
+              "new_id": 12,
+              "score": 5.751474780341854
+            },
+            {
+              "triple": [
+                5,
+                8,
+                12
+              ],
+              "new_id": 13,
+              "score": 5.44423641445053
+            },
+            {
+              "triple": [
+                1,
+                2,
+                10
+              ],
+              "new_id": 14,
+              "score": 5.148606371276364
+            },
+            {
+              "triple": [
+                11,
+                13,
+                14
+              ],
+              "new_id": 15,
+              "score": 4.862266428836018
+            },
+            {
+              "triple": [
+                4,
+                7,
+                15
+              ],
+              "new_id": 16,
+              "score": 4.323277191124167
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 5,
+          "agreement_rounds": 1.0,
+          "triple_set_jaccard": 1.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 0.5,
+          "min_shared": 4,
+          "ordinal_reducer": "pca_axis",
+          "ordinal_scorer": "dominance",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 4
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            15,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                0,
+                1,
+                6
+              ],
+              "new_id": 12,
+              "score": 5.53327494064753
+            },
+            {
+              "triple": [
+                5,
+                8,
+                9
+              ],
+              "new_id": 13,
+              "score": 5.159410994090179
+            },
+            {
+              "triple": [
+                2,
+                10,
+                12
+              ],
+              "new_id": 14,
+              "score": 4.92632412642781
+            },
+            {
+              "triple": [
+                7,
+                13,
+                14
+              ],
+              "new_id": 15,
+              "score": 4.389530010196185
+            },
+            {
+              "triple": [
+                3,
+                4,
+                11
+              ],
+              "new_id": 16,
+              "score": 3.772584918082902
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 0,
+          "agreement_rounds": 0.0,
+          "triple_set_jaccard": 0.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 0.5,
+          "min_shared": 4,
+          "ordinal_reducer": "centroid",
+          "ordinal_scorer": "strict_fraction",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 4
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            3,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                0,
+                6,
+                9
+              ],
+              "new_id": 12,
+              "score": 5.751474780341854
+            },
+            {
+              "triple": [
+                5,
+                8,
+                12
+              ],
+              "new_id": 13,
+              "score": 5.44423641445053
+            },
+            {
+              "triple": [
+                1,
+                2,
+                10
+              ],
+              "new_id": 14,
+              "score": 5.148606371276364
+            },
+            {
+              "triple": [
+                11,
+                13,
+                14
+              ],
+              "new_id": 15,
+              "score": 4.862266428836018
+            },
+            {
+              "triple": [
+                4,
+                7,
+                15
+              ],
+              "new_id": 16,
+              "score": 4.323277191124167
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 5,
+          "agreement_rounds": 1.0,
+          "triple_set_jaccard": 1.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 0.5,
+          "min_shared": 4,
+          "ordinal_reducer": "centroid",
+          "ordinal_scorer": "dominance",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 4
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            15,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                6,
+                8,
+                9
+              ],
+              "new_id": 12,
+              "score": 5.463217596829811
+            },
+            {
+              "triple": [
+                0,
+                1,
+                12
+              ],
+              "new_id": 13,
+              "score": 5.229537142576739
+            },
+            {
+              "triple": [
+                2,
+                10,
+                13
+              ],
+              "new_id": 14,
+              "score": 5.036104260259191
+            },
+            {
+              "triple": [
+                4,
+                5,
+                14
+              ],
+              "new_id": 15,
+              "score": 4.793476852050415
+            },
+            {
+              "triple": [
+                3,
+                7,
+                11
+              ],
+              "new_id": 16,
+              "score": 3.988467854280617
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 0,
+          "agreement_rounds": 0.0,
+          "triple_set_jaccard": 0.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 1.0,
+          "min_shared": 3,
+          "ordinal_reducer": "pca_axis",
+          "ordinal_scorer": "strict_fraction",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 3
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            3,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                0,
+                6,
+                9
+              ],
+              "new_id": 12,
+              "score": 6.251474780341854
+            },
+            {
+              "triple": [
+                5,
+                8,
+                12
+              ],
+              "new_id": 13,
+              "score": 5.94423641445053
+            },
+            {
+              "triple": [
+                1,
+                2,
+                10
+              ],
+              "new_id": 14,
+              "score": 5.648606371276364
+            },
+            {
+              "triple": [
+                11,
+                13,
+                14
+              ],
+              "new_id": 15,
+              "score": 5.362266428836018
+            },
+            {
+              "triple": [
+                4,
+                7,
+                15
+              ],
+              "new_id": 16,
+              "score": 4.823277191124167
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 5,
+          "agreement_rounds": 1.0,
+          "triple_set_jaccard": 1.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 1.0,
+          "min_shared": 3,
+          "ordinal_reducer": "pca_axis",
+          "ordinal_scorer": "dominance",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 3
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            3,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                0,
+                1,
+                6
+              ],
+              "new_id": 12,
+              "score": 5.90827494064753
+            },
+            {
+              "triple": [
+                2,
+                8,
+                9
+              ],
+              "new_id": 13,
+              "score": 5.4541232368491155
+            },
+            {
+              "triple": [
+                5,
+                10,
+                12
+              ],
+              "new_id": 14,
+              "score": 5.199092022406803
+            },
+            {
+              "triple": [
+                4,
+                7,
+                13
+              ],
+              "new_id": 15,
+              "score": 4.73544071962171
+            },
+            {
+              "triple": [
+                11,
+                14,
+                15
+              ],
+              "new_id": 16,
+              "score": 4.612802095610843
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 0,
+          "agreement_rounds": 0.0,
+          "triple_set_jaccard": 0.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 1.0,
+          "min_shared": 3,
+          "ordinal_reducer": "centroid",
+          "ordinal_scorer": "strict_fraction",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 3
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            3,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                0,
+                6,
+                9
+              ],
+              "new_id": 12,
+              "score": 6.251474780341854
+            },
+            {
+              "triple": [
+                5,
+                8,
+                12
+              ],
+              "new_id": 13,
+              "score": 5.94423641445053
+            },
+            {
+              "triple": [
+                1,
+                2,
+                10
+              ],
+              "new_id": 14,
+              "score": 5.648606371276364
+            },
+            {
+              "triple": [
+                11,
+                13,
+                14
+              ],
+              "new_id": 15,
+              "score": 5.362266428836018
+            },
+            {
+              "triple": [
+                4,
+                7,
+                15
+              ],
+              "new_id": 16,
+              "score": 4.823277191124167
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 5,
+          "agreement_rounds": 1.0,
+          "triple_set_jaccard": 1.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 1.0,
+          "min_shared": 3,
+          "ordinal_reducer": "centroid",
+          "ordinal_scorer": "dominance",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 3
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            3,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                6,
+                8,
+                9
+              ],
+              "new_id": 12,
+              "score": 5.713217596829811
+            },
+            {
+              "triple": [
+                1,
+                5,
+                12
+              ],
+              "new_id": 13,
+              "score": 5.560146502181654
+            },
+            {
+              "triple": [
+                2,
+                10,
+                13
+              ],
+              "new_id": 14,
+              "score": 5.418998411255532
+            },
+            {
+              "triple": [
+                0,
+                4,
+                14
+              ],
+              "new_id": 15,
+              "score": 4.828663247708099
+            },
+            {
+              "triple": [
+                7,
+                11,
+                15
+              ],
+              "new_id": 16,
+              "score": 4.308673948332739
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 0,
+          "agreement_rounds": 0.0,
+          "triple_set_jaccard": 0.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 1.0,
+          "min_shared": 4,
+          "ordinal_reducer": "pca_axis",
+          "ordinal_scorer": "strict_fraction",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 4
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            3,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                0,
+                6,
+                9
+              ],
+              "new_id": 12,
+              "score": 6.251474780341854
+            },
+            {
+              "triple": [
+                5,
+                8,
+                12
+              ],
+              "new_id": 13,
+              "score": 5.94423641445053
+            },
+            {
+              "triple": [
+                1,
+                2,
+                10
+              ],
+              "new_id": 14,
+              "score": 5.648606371276364
+            },
+            {
+              "triple": [
+                11,
+                13,
+                14
+              ],
+              "new_id": 15,
+              "score": 5.362266428836018
+            },
+            {
+              "triple": [
+                4,
+                7,
+                15
+              ],
+              "new_id": 16,
+              "score": 4.823277191124167
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 5,
+          "agreement_rounds": 1.0,
+          "triple_set_jaccard": 1.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 1.0,
+          "min_shared": 4,
+          "ordinal_reducer": "pca_axis",
+          "ordinal_scorer": "dominance",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 4
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            3,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                0,
+                1,
+                6
+              ],
+              "new_id": 12,
+              "score": 5.90827494064753
+            },
+            {
+              "triple": [
+                2,
+                8,
+                9
+              ],
+              "new_id": 13,
+              "score": 5.4541232368491155
+            },
+            {
+              "triple": [
+                5,
+                10,
+                12
+              ],
+              "new_id": 14,
+              "score": 5.199092022406803
+            },
+            {
+              "triple": [
+                4,
+                7,
+                13
+              ],
+              "new_id": 15,
+              "score": 4.73544071962171
+            },
+            {
+              "triple": [
+                11,
+                14,
+                15
+              ],
+              "new_id": 16,
+              "score": 4.612802095610843
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 0,
+          "agreement_rounds": 0.0,
+          "triple_set_jaccard": 0.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 1.0,
+          "min_shared": 4,
+          "ordinal_reducer": "centroid",
+          "ordinal_scorer": "strict_fraction",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 4
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            3,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                0,
+                6,
+                9
+              ],
+              "new_id": 12,
+              "score": 6.251474780341854
+            },
+            {
+              "triple": [
+                5,
+                8,
+                12
+              ],
+              "new_id": 13,
+              "score": 5.94423641445053
+            },
+            {
+              "triple": [
+                1,
+                2,
+                10
+              ],
+              "new_id": 14,
+              "score": 5.648606371276364
+            },
+            {
+              "triple": [
+                11,
+                13,
+                14
+              ],
+              "new_id": 15,
+              "score": 5.362266428836018
+            },
+            {
+              "triple": [
+                4,
+                7,
+                15
+              ],
+              "new_id": 16,
+              "score": 4.823277191124167
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 5,
+          "agreement_rounds": 1.0,
+          "triple_set_jaccard": 1.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      },
+      {
+        "params": {
+          "lam": 1.0,
+          "min_shared": 4,
+          "ordinal_reducer": "centroid",
+          "ordinal_scorer": "dominance",
+          "mask_policy": "union",
+          "fusion": "centroid",
+          "min_pair_shared": 4
+        },
+        "summary": {
+          "stopped": "alive<3",
+          "rounds": 5,
+          "alive": [
+            3,
+            16
+          ],
+          "history": [
+            {
+              "triple": [
+                6,
+                8,
+                9
+              ],
+              "new_id": 12,
+              "score": 5.713217596829811
+            },
+            {
+              "triple": [
+                1,
+                5,
+                12
+              ],
+              "new_id": 13,
+              "score": 5.560146502181654
+            },
+            {
+              "triple": [
+                2,
+                10,
+                13
+              ],
+              "new_id": 14,
+              "score": 5.418998411255532
+            },
+            {
+              "triple": [
+                0,
+                4,
+                14
+              ],
+              "new_id": 15,
+              "score": 4.828663247708099
+            },
+            {
+              "triple": [
+                7,
+                11,
+                15
+              ],
+              "new_id": 16,
+              "score": 4.308673948332739
+            }
+          ],
+          "n_evaluations": 290
+        },
+        "comparison": {
+          "same_triple_same_round": 0,
+          "agreement_rounds": 0.0,
+          "triple_set_jaccard": 0.0,
+          "rounds_base": 5,
+          "rounds_other": 5
+        },
+        "error": null
+      }
+    ]
+  }
+}
