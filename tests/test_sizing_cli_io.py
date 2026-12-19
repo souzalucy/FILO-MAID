@@ -8,16 +8,16 @@ from pathlib import Path
 
 import numpy as np
 
-from specmat.cli import main
-from specmat.config import Config
-from specmat.io import store_from_npz
-from specmat.sizing import capacity_for, choose_pair_storage, plan_sizes
-from specmat.store import SpeciesStore
+from filomaid.cli import main
+from filomaid.config import Config
+from filomaid.io import store_from_npz
+from filomaid.sizing import capacity_for, choose_pair_storage, plan_sizes
+from filomaid.store import SpeciesStore
 
 
 @contextmanager
 def _workspace_tmp():
-    path = Path.cwd() / f"specmat-test-{uuid.uuid4().hex}"
+    path = Path.cwd() / f"FILO MAID-test-{uuid.uuid4().hex}"
     path.mkdir()
     try:
         yield path

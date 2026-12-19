@@ -1,9 +1,12 @@
-# Manual do usuário — specmat alpha 1.0
+# Manual do usuário — FILO MAID alpha 1.0
+
+**Filogenia Integrada por Linguagem e Ontologia — Modelagem Assistida por
+Inferência de Descrições**
 
 | Item | Conteúdo |
 |---|---|
-| Aplicativo | `specmat.exe` — aplicativo Windows portátil, com janela de controle (launcher) e interface web local |
-| Pacote de testers | `specmat-windows.zip` (contém `specmat.exe`, `LEIA-ME.txt`, os dois arquivos deste manual e a pasta `dados/`) |
+| Aplicativo | `filomaid.exe` — aplicativo Windows portátil, com janela de controle (launcher) e interface web local |
+| Pacote de testers | `filomaid-windows.zip` (contém `filomaid.exe`, `LEIA-ME.txt`, os dois arquivos deste manual e a pasta `dados/`) |
 | Versão coberta | **alpha 1.0** (versão interna `1.0.0-alpha.1`; este manual é o documento 1.0 correspondente) |
 | Público | testers, pesquisadores e usuários que vão avaliar o aplicativo sem precisar programar |
 | Dados de referência | 29 espécies, 78 homólogos, 1.433 registros de frases em formato longo, 13 caracteres com três estados |
@@ -41,9 +44,9 @@
 
 ## 1. Visão geral e a versão alpha 1.0
 
-### 1.1 O que é o specmat
+### 1.1 O que é o FILO MAID
 
-O specmat é um aplicativo para construir e explorar árvores filogenéticas a partir de uma tabela de espécies × homólogos (caracteres morfológicos descritos por texto). Cada homólogo tem estados discretos (por exemplo, `0`, `1`, `2`); cada estado possui uma descrição textual (frase). O aplicativo transforma essas descrições em vetores (embeddings), usa esses vetores para definir como os estados se relacionam e infere uma árvore por três caminhos diferentes:
+O FILO MAID é um aplicativo para construir e explorar árvores filogenéticas a partir de uma tabela de espécies × homólogos (caracteres morfológicos descritos por texto). Cada homólogo tem estados discretos (por exemplo, `0`, `1`, `2`); cada estado possui uma descrição textual (frase). O aplicativo transforma essas descrições em vetores (embeddings), usa esses vetores para definir como os estados se relacionam e infere uma árvore por três caminhos diferentes:
 
 1. **Modelo A — CTMC:** um modelo de substituição de estados em que as taxas de transição entre estados são derivadas da distância entre os embeddings dos estados.
 2. **Modelo B — movimento browniano (BM) ou Ornstein–Uhlenbeck (OU):** os embeddings dos estados são tratados como traços contínuos que evoluem ao longo da árvore.
@@ -51,7 +54,7 @@ O specmat é um aplicativo para construir e explorar árvores filogenéticas a p
 
 No caminho dos modelos A/B, a busca no espaço de árvores pode ser feita por **MCMC com parallel tempering** (com amostras, suporte de clados e consenso de maioria) ou por **máxima verossimilhança (ML) com simulated annealing, múltiplos reinícios e bootstrap opcional**. O caminho da fusão aglomerativa não usa verossimilhança e é determinístico dado o arquivo e os parâmetros.
 
-A interface é uma página web local. O `specmat.exe` inicia um servidor HTTP apenas em `127.0.0.1` (a sua máquina), abre o navegador padrão e mostra uma janela de controle com a URL. Seu CSV é lido pelo navegador e enviado somente para esse servidor local; não há envio para a internet.
+A interface é uma página web local. O `filomaid.exe` inicia um servidor HTTP apenas em `127.0.0.1` (a sua máquina), abre o navegador padrão e mostra uma janela de controle com a URL. Seu CSV é lido pelo navegador e enviado somente para esse servidor local; não há envio para a internet.
 
 ### 1.2 O que você pode fazer nesta versão
 
@@ -77,7 +80,7 @@ Esta é uma versão **alpha** voltada a testers. Os pontos que mais pedem avalia
 - o comportamento com formatos de entrada e metadados editados (incluindo erros de dados);
 - os tempos de execução e o uso de memória nos dados de referência e em conjuntos menores.
 
-### 1.4 O que o specmat não é (resumo)
+### 1.4 O que o FILO MAID não é (resumo)
 
 - Não é um substituto completo de um pipeline filogenético estatístico consolidado. Ele implementa modelos específicos descritos neste manual, com busca estocástica.
 - MCMC e annealing **não garantem** encontrar o ótimo global exato; são buscas por amostragem em um espaço enorme de topologias.
@@ -118,22 +121,22 @@ Esta é uma versão **alpha** voltada a testers. Os pontos que mais pedem avalia
 | Permissão | permissão para executar um arquivo baixado da internet e para abrir uma conexão local (`127.0.0.1`) |
 | Dados | os arquivos CSV que você vai analisar (os dados de referência já vêm no ZIP) |
 
-> **Não execute o aplicativo de dentro do ZIP.** O Windows permite abrir arquivos compactados como se fossem pastas, mas o `specmat.exe` precisa do `LEIA-ME.txt` e da pasta `dados/` ao lado dele, e o executável onefile precisa extrair seus componentes para uma pasta temporária. Extraia o ZIP inteiro primeiro.
+> **Não execute o aplicativo de dentro do ZIP.** O Windows permite abrir arquivos compactados como se fossem pastas, mas o `filomaid.exe` precisa do `LEIA-ME.txt` e da pasta `dados/` ao lado dele, e o executável onefile precisa extrair seus componentes para uma pasta temporária. Extraia o ZIP inteiro primeiro.
 
 ### 2.2 Instalação passo a passo
 
-1. Baixe o arquivo `specmat-windows.zip`.
-2. Clique com o botão direito no arquivo e escolha **Extrair tudo…** (ou use seu descompactador preferido). Extraia para uma pasta local, por exemplo `C:\specmat\alpha1.0\`.
-3. Confirme que a pasta extraída contém `specmat.exe`, `LEIA-ME.txt`, os dois arquivos deste manual e a subpasta `dados\`. Não separe o executável, o LEIA-ME e a pasta `dados/`.
-4. Dê um duplo clique em `specmat.exe`.
+1. Baixe o arquivo `filomaid-windows.zip`.
+2. Clique com o botão direito no arquivo e escolha **Extrair tudo…** (ou use seu descompactador preferido). Extraia para uma pasta local, por exemplo `C:\FILO MAID\alpha1.0\`.
+3. Confirme que a pasta extraída contém `filomaid.exe`, `LEIA-ME.txt`, os dois arquivos deste manual e a subpasta `dados\`. Não separe o executável, o LEIA-ME e a pasta `dados/`.
+4. Dê um duplo clique em `filomaid.exe`.
 5. Na primeira execução, o Windows pode exibir o aviso do **SmartScreen**, porque o executável não tem assinatura digital. Se você confia na origem do arquivo, clique em **Mais informações** e depois em **Executar assim mesmo**. Se não confia na origem, não execute.
-6. Aguarde alguns segundos. O executável onefile é descompactado em uma pasta temporária na primeira abertura, o que pode demorar um pouco mais do que um programa instalado. Não há uma janela preta de console; o programa abre a janela de controle do specmat.
+6. Aguarde alguns segundos. O executável onefile é descompactado em uma pasta temporária na primeira abertura, o que pode demorar um pouco mais do que um programa instalado. Não há uma janela preta de console; o programa abre a janela de controle do filomaid.
 7. O navegador padrão deve abrir automaticamente em um endereço parecido com `http://127.0.0.1:52143`. O número da porta é escolhido na hora e muda de uma execução para outra.
-8. Se o navegador não abrir, use a janela do specmat: o endereço aparece em um campo somente leitura e há o botão **Abrir no navegador**. Também é possível usar **Copiar link** e colar o endereço em outro navegador.
+8. Se o navegador não abrir, use a janela do FILO MAID: o endereço aparece em um campo somente leitura e há o botão **Abrir no navegador**. Também é possível usar **Copiar link** e colar o endereço em outro navegador.
 
 ### 2.3 A janela de controle (launcher)
 
-A janela do specmat tem o título **specmat**, exibe o texto `Servidor local ativo — versão …`, o endereço local, um indicador de status e os seguintes botões:
+A janela do FILO MAID tem o título **FILO MAID**, exibe o texto `Servidor local ativo — versão …`, o endereço local, um indicador de status e os seguintes botões:
 
 | Botão | O que faz |
 |---|---|
@@ -142,19 +145,19 @@ A janela do specmat tem o título **specmat**, exibe o texto `Servidor local ati
 | **Abrir pasta de dados** | Abre no Explorador de Arquivos a pasta `dados\` que está ao lado do executável. É o atalho para chegar aos CSVs de exemplo. Esse botão só aparece quando essa pasta existe. |
 | **Encerrar** | Desliga o servidor local e fecha a janela. Use este botão (ou feche a janela) quando terminar. |
 
-- Fechar o **navegador** não encerra o servidor. Para encerrar de verdade, use **Encerrar** ou feche a janela do specmat.
+- Fechar o **navegador** não encerra o servidor. Para encerrar de verdade, use **Encerrar** ou feche a janela do filomaid.
 - Se você fechar a janela de controle, o servidor é desligado e a página da interface deixa de responder. Se você só fechar a aba do navegador, o servidor continua ativo e você pode reabrir a interface com **Abrir no navegador**.
 - A pasta `dados\` é apenas uma pasta comum: você pode abri-la, copiar arquivos e editá-los com um editor de texto. O aplicativo não grava resultados nela. Resultados só são guardados se você usar **Baixar JSON** na interface.
 
 ### 2.4 Como encerrar e como reabrir
 
-1. Para encerrar: clique em **Encerrar** na janela do specmat ou feche a janela pelo botão **X**. O servidor local é desligado.
-2. Para reabrir: execute `specmat.exe` novamente. A interface começa vazia (o histórico de execuções não é persistido).
+1. Para encerrar: clique em **Encerrar** na janela do FILO MAID ou feche a janela pelo botão **X**. O servidor local é desligado.
+2. Para reabrir: execute `filomaid.exe` novamente. A interface começa vazia (o histórico de execuções não é persistido).
 3. Se a página ficou aberta em uma aba antiga e o servidor foi encerrado, recarregar a aba mostrará erro de conexão. Execute o aplicativo novamente e use o novo endereço exibido na janela.
 
 ### 2.5 O que acontece por trás da interface
 
-- O `specmat.exe` inicia um servidor HTTP local (biblioteca padrão do Python, `ThreadingHTTPServer`) em `127.0.0.1`, em uma porta livre.
+- O `filomaid.exe` inicia um servidor HTTP local (biblioteca padrão do Python, `ThreadingHTTPServer`) em `127.0.0.1`, em uma porta livre.
 - A interface é formada por arquivos estáticos embutidos no executável (`index.html`, `app.js`, `styles.css`). Não há dependência de CDN, fontes externas ou internet.
 - Ao clicar em **Gerar árvore**, o navegador lê o CSV escolhido, envia o texto e as opções para `POST /api/tree` no servidor local. O backend executa a análise e devolve um JSON com árvore, resumo, logs, time-lapse etc.
 - O botão **Enraizar no táxon (outgroup)** chama `POST /api/reroot`, que apenas reorienta a árvore e reanota as transições; **não** reexecuta a inferência.
@@ -165,24 +168,24 @@ A janela do specmat tem o título **specmat**, exibe o texto `Servidor local ati
 O executável também aceita as opções do launcher. O uso normal para testers é o duplo clique; a linha de comando serve para testes locais ou automatizados. Exemplo documentado no projeto:
 
 ```powershell
-.\specmat.exe --no-gui --no-browser --port 8765
+.\filomaid.exe --no-gui --no-browser --port 8765
 ```
 
 - `--no-gui` inicia o servidor sem a janela de controle.
 - `--no-browser` não abre o navegador automaticamente.
 - `--port 8765` fixa a porta; sem `--port`, o padrão é `0` (uma porta livre).
 - `--host` tem padrão `127.0.0.1`.
-- Como o executável é compilado no modo janela (sem console), você pode não ver mensagens de saída nesse modo. Para verificar se o servidor está ativo, abra `http://127.0.0.1:8765/api/health` no navegador (a resposta esperada é um JSON com `ok` verdadeiro). Para encerrar um servidor iniciado sem janela, finalize o processo `specmat.exe` pelo Gerenciador de Tarefas.
+- Como o executável é compilado no modo janela (sem console), você pode não ver mensagens de saída nesse modo. Para verificar se o servidor está ativo, abra `http://127.0.0.1:8765/api/health` no navegador (a resposta esperada é um JSON com `ok` verdadeiro). Para encerrar um servidor iniciado sem janela, finalize o processo `filomaid.exe` pelo Gerenciador de Tarefas.
 
 ## 3. Estrutura do pacote entregue
 
 ### 3.1 Conteúdo do ZIP
 
-O arquivo `specmat-windows.zip` (aproximadamente 23 MB, conforme a build) contém a pasta `specmat-windows/` com o executável, o `LEIA-ME.txt`, os dois arquivos deste manual e a pasta `dados/`. O script de build atual copia os manuais para o pacote quando eles estão presentes na raiz do projeto. Se a sua cópia do ZIP não trouxer os manuais, eles podem ter sido entregues separadamente — o aplicativo não depende deles para funcionar.
+O arquivo `filomaid-windows.zip` (aproximadamente 23 MB, conforme a build) contém a pasta `filomaid-windows/` com o executável, o `LEIA-ME.txt`, os dois arquivos deste manual e a pasta `dados/`. O script de build atual copia os manuais para o pacote quando eles estão presentes na raiz do projeto. Se a sua cópia do ZIP não trouxer os manuais, eles podem ter sido entregues separadamente — o aplicativo não depende deles para funcionar.
 
 ```text
-specmat-windows/
-├── specmat.exe
+filomaid-windows/
+├── filomaid.exe
 ├── LEIA-ME.txt
 ├── MANUAL_USUARIO_ALPHA_1.0.html
 ├── MANUAL_USUARIO_ALPHA_1.0.md
@@ -195,7 +198,7 @@ specmat-windows/
 
 | Item | Tamanho aproximado | Papel |
 |---|---:|---|
-| `specmat.exe` | 23,1 MB | Aplicativo portátil: launcher + servidor local + backend e frontend embutidos |
+| `filomaid.exe` | 23,1 MB | Aplicativo portátil: launcher + servidor local + backend e frontend embutidos |
 | `LEIA-ME.txt` | 2,2 KB | Guia curto de abertura, novidades e primeiro teste (cópia de `LEIA-ME-TESTERS.txt`) |
 | `MANUAL_USUARIO_ALPHA_1.0.html` | ~0,3 MB | Este manual em versão HTML autônoma, para abrir no navegador |
 | `MANUAL_USUARIO_ALPHA_1.0.md` | ~0,2 MB | Este manual em Markdown, para consulta/edição |
@@ -204,7 +207,7 @@ specmat-windows/
 | `dados/homologos_relacoes_estados.csv` | 1,4 KB | Metadados revisados das relações entre estados dos 78 homólogos |
 | `dados/homologos_relacoes_estados_NOTES.md` | 17,7 KB | Justificativa da classificação de cada homólogo (documento de consulta) |
 
-> **Conteúdo do pacote.** Não há instalador, arquivos de configuração adicionais, modelos de linguagem ou dependências externas na pasta entregue. O servidor e o frontend estão dentro do `specmat.exe`; a pasta `dados/` traz os arquivos de exemplo e as notas; os arquivos do manual são documentação. O `LEIA-ME.txt` desta build remete ao manual completo na pasta do aplicativo.
+> **Conteúdo do pacote.** Não há instalador, arquivos de configuração adicionais, modelos de linguagem ou dependências externas na pasta entregue. O servidor e o frontend estão dentro do `filomaid.exe`; a pasta `dados/` traz os arquivos de exemplo e as notas; os arquivos do manual são documentação. O `LEIA-ME.txt` desta build remete ao manual completo na pasta do aplicativo.
 
 ### 3.2 Os quatro arquivos de dados de referência
 
@@ -257,14 +260,14 @@ Este roteiro usa os valores padrão e o arquivo de matriz entregue. É o teste m
 
 ### 4.1 Antes de começar
 
-1. Extraia o ZIP para uma pasta local e confirme a presença de `specmat.exe`, `LEIA-ME.txt` e `dados\`.
-2. Execute `specmat.exe`.
+1. Extraia o ZIP para uma pasta local e confirme a presença de `filomaid.exe`, `LEIA-ME.txt` e `dados\`.
+2. Execute `filomaid.exe`.
 3. Aguarde a janela de controle e o navegador. Se o navegador não abrir, use **Abrir no navegador**.
-4. Na interface, confirme o título **specmat** e o texto de apresentação da página. O formulário aparece com o método **A — CTMC com taxas dos embeddings** já selecionado.
+4. Na interface, confirme o título **FILO MAID** e o texto de apresentação da página. O formulário aparece com o método **A — CTMC com taxas dos embeddings** já selecionado.
 
 ### 4.2 Passo a passo
 
-1. No campo **Arquivo CSV**, clique em **Escolher arquivo** (o texto pode variar conforme o navegador) e navegue até a pasta `dados\` que está ao lado do executável. Selecione `homologos_matriz_presenca.csv`. Se preferir, abra a pasta pelo botão **Abrir pasta de dados** da janela do specmat e depois use o seletor de arquivos para navegar até ela.
+1. No campo **Arquivo CSV**, clique em **Escolher arquivo** (o texto pode variar conforme o navegador) e navegue até a pasta `dados\` que está ao lado do executável. Selecione `homologos_matriz_presenca.csv`. Se preferir, abra a pasta pelo botão **Abrir pasta de dados** da janela do FILO MAID e depois use o seletor de arquivos para navegar até ela.
 2. Deixe o campo **Metadados de relação dos estados (opcional)** vazio e mantenha marcada a caixa **usar as relações padrão do projeto (`homologos_relacoes_estados.csv`) quando nenhum arquivo for enviado**.
 3. Confira os valores padrão: método `A — CTMC`, dimensão do embedding `128`, `seed` `0`, busca `MCMC + parallel tempering`, `passos MCMC` `200`, `burn-in` `50`, `temperaturas` `2`, `beta mínimo` `0.25`, `troca a cada` `5`, `amostra a cada` `5`, probabilidades NNI/SPR `0.3`/`0.2`, comprimento inicial dos ramos `0.1`, `branch_sigma` `0.3` e desvio da prior `2.0`. A lista completa está em 7.7.
 4. Clique em **Gerar árvore**.
@@ -273,20 +276,20 @@ Este roteiro usa os valores padrão e o arquivo de matriz entregue. É o teste m
 7. Na parte superior dos resultados, verifique os cartões de resumo. Na execução de referência feita para este manual, os valores foram: `Espécies 29`, `Homólogos (H) 78`, `Embedding (e) 128`, `Caracteres usados 78`, `Modelo A — CTMC`, `Busca MCMC + PT`, `Log-likelihood -1234.58`, `Amostras MCMC 30` e `Passos (Fitch/Sankoff) 299`.
 8. Explore a árvore: passe o mouse nos nós e nos rótulos de ramo; abra **Transições por ramo (parsimônia de Fitch/Sankoff)**; abra **Detalhes da busca e do modelo**; veja a seção 5.2 para o que cada item significa.
 9. Experimente o seletor **Enraizar no táxon (outgroup)** com um táxon, por exemplo `Alligator mississipiensis`, e depois volte para **Raiz original**. A topologia não deve mudar; só a orientação exibida e as anotações de ramo são recalculadas.
-10. Clique em **Baixar JSON**. O navegador salva um arquivo chamado `resultado-specmat.json` (normalmente na pasta Downloads; o navegador pode acrescentar um sufixo se já existir um arquivo com esse nome). Esse arquivo contém o resultado completo da última execução e a árvore atualmente exibida.
-11. Ao terminar, use **Encerrar** na janela do specmat. Se quiser refazer depois, o JSON baixado é o seu registro; a interface não guarda histórico entre sessões.
+10. Clique em **Baixar JSON**. O navegador salva um arquivo chamado `resultado-filomaid.json` (normalmente na pasta Downloads; o navegador pode acrescentar um sufixo se já existir um arquivo com esse nome). Esse arquivo contém o resultado completo da última execução e a árvore atualmente exibida.
+11. Ao terminar, use **Encerrar** na janela do filomaid. Se quiser refazer depois, o JSON baixado é o seu registro; a interface não guarda histórico entre sessões.
 
 ### 4.3 O que conferir no primeiro teste
 
 | O que conferir | Resultado esperado |
 |---|---|
-| Janela de controle | Título `specmat`, URL local, botões **Abrir no navegador**, **Copiar link**, **Abrir pasta de dados** e **Encerrar** |
-| Página inicial | Título `specmat`; formulário com método `A — CTMC` selecionado; caixa de relações padrão marcada |
+| Janela de controle | Título `FILO MAID`, URL local, botões **Abrir no navegador**, **Copiar link**, **Abrir pasta de dados** e **Encerrar** |
+| Página inicial | Título `FILO MAID`; formulário com método `A — CTMC` selecionado; caixa de relações padrão marcada |
 | Execução padrão | Status de conclusão; resumo com 29 espécies, H=78, e=128, modelo A, busca MCMC + PT, log-likelihood numérico; árvore desenhada |
 | Aba **Árvore** | SVG com 29 rótulos de espécie, nós internos, tooltips; seção de transições e de detalhes da busca disponíveis |
 | Aba **Logs da reconstrução** | Linhas iniciando por `[início]`, `[geometria]`, `[MCMC] configuração`, várias `[MCMC] passo ...`, `[MCMC] aceitação=...`, `[busca]`, `[suporte]` e `[consenso]` |
 | Aba **Time-lapse (5 s)** | Quadro inicial, quadros de MCMC e quadro final; a reprodução começa ao abrir a aba e para no último quadro |
-| **Baixar JSON** | Download de `resultado-specmat.json` com `tree`, `labels`, `logs`, `timeline`, `result`, `consensus` etc. |
+| **Baixar JSON** | Download de `resultado-filomaid.json` com `tree`, `labels`, `logs`, `timeline`, `result`, `consensus` etc. |
 | Fechar e reabrir | Nova execução começa sem resultados anteriores; o histórico não é persistido |
 
 > **Tempos de referência (ordem de grandeza).** Em um ambiente de desenvolvimento com o mesmo código, NumPy e sem Numba, a execução padrão completa (CTMC + MCMC 200 passos) levou cerca de 19 segundos; a fusão legada padrão, cerca de 1 segundo; a busca ML padrão (2 reinícios × 150 iterações), cerca de 34 segundos; e ML com bootstrap de 2 réplicas, cerca de 31 segundos. O seu tempo pode variar conforme CPU, disco, antivírus e primeira extração do executável. O executável onefile pode levar alguns segundos só para abrir.
@@ -295,7 +298,7 @@ Este roteiro usa os valores padrão e o arquivo de matriz entregue. É o teste m
 
 ### 5.1 Organização geral
 
-O cabeçalho da página exibe o nome **specmat** e a pílula `representação esparsa por homólogos · alpha 1.0`. Abaixo dele, a página tem duas partes principais:
+O cabeçalho da página exibe o nome **FILO MAID** e a pílula `representação esparsa por homólogos · alpha 1.0`. Abaixo dele, a página tem duas partes principais:
 
 1. **Formulário** (parte de cima): arquivo CSV, método, codificação geométrica, opções do modelo e da busca. Grupos de opções irrelevantes para o método selecionado ficam ocultos.
 2. **Resultados** (parte de baixo, visível após a primeira execução bem-sucedida): cartões de resumo, cartão da árvore com abas **Árvore**, **Logs da reconstrução** e **Time-lapse (5 s)**, e, no modo fusão, o cartão **Fusões selecionadas**.
@@ -341,7 +344,7 @@ O título do cartão é **Árvore de fusões** no modo legado e **Árvore inferi
 |---|---|
 | **Árvore exibida** | Seletor com `Melhor árvore` e, quando o resultado traz consenso, `Consenso de maioria`. Trocar o item atualiza a árvore principal, o resumo e as anotações; **não** reexecuta a inferência. |
 | **Enraizar no táxon (outgroup)** | Seletor com `Raiz original` e os nomes das espécies. Escolher uma espécie reorienta a árvore pela aresta que leva a ela; **não** reexecuta a inferência. Está disponível apenas para táxons terminais (folhas). |
-| **Baixar JSON** | Baixa um arquivo `resultado-specmat.json` com o resultado da última execução. |
+| **Baixar JSON** | Baixa um arquivo `resultado-filomaid.json` com o resultado da última execução. |
 
 **O seletor "Árvore exibida":**
 
@@ -362,7 +365,7 @@ O título do cartão é **Árvore de fusões** no modo legado e **Árvore inferi
 
 - Gera o arquivo no seu computador a partir do conteúdo que está na página, incluindo `tree` (a árvore atualmente exibida, com o enraizamento atual, se houver), `labels`, `logs`, `timeline` e `result`. No JSON de A/B também entram `consensus`, `model` e `search`; no JSON da fusão, esses três campos de topo não existem.
 - O JSON **não** inclui o texto bruto do CSV nem o arquivo de metadados enviado. Guarde separadamente os arquivos de entrada se precisar reproduzir a execução.
-- O nome do arquivo é fixo: `resultado-specmat.json`. O navegador pode renomeá-lo para evitar sobrescrever um download anterior.
+- O nome do arquivo é fixo: `resultado-filomaid.json`. O navegador pode renomeá-lo para evitar sobrescrever um download anterior.
 - O download reflete o estado atual da tela no momento do clique. Se você trocar de árvore ou enraizar de novo, baixe novamente para registrar a nova visualização.
 
 ### 5.4 Aba "Árvore"
@@ -435,7 +438,7 @@ O conteúdo dos quadros e o comportamento exato dos botões estão na seção 8.
   - fusão: `Concluído: N rodada(s) de fusão.`
   - A/B: `Concluído: <modelo abreviado>, <busca abreviada> — log-likelihood <valor>.`
 - Não há botão de reset das opções para os padrões. Para limpar os resultados e começar de novo, recarregue a página no navegador; os arquivos escolhidos precisam ser selecionados novamente e, dependendo do navegador, alguns valores digitados podem ser preservados — confira e ajuste o formulário.
-- Recarregar a página ou fechar o navegador **não** encerra o servidor local; use **Encerrar** na janela do specmat para isso. Recarregar perde o resultado em tela; baixe o JSON antes se quiser guardá-lo.
+- Recarregar a página ou fechar o navegador **não** encerra o servidor local; use **Encerrar** na janela do FILO MAID para isso. Recarregar perde o resultado em tela; baixe o JSON antes se quiser guardá-lo.
 
 ## 6. Formatos de dados e metadados
 
@@ -1284,7 +1287,7 @@ Os roteiros abaixo usam os arquivos reais entregues e os valores padrão da inte
 
 **Objetivo:** reproduzir o primeiro teste mínimo e verificar resumo, árvore, logs, time-lapse, re-enraizamento e download.
 
-1. Extraia o ZIP, execute `specmat.exe` e abra a interface (se o navegador não abrir, use **Abrir no navegador**).
+1. Extraia o ZIP, execute `filomaid.exe` e abra a interface (se o navegador não abrir, use **Abrir no navegador**).
 2. Em **Arquivo CSV**, selecione `dados/homologos_matriz_presenca.csv`. Não selecione arquivo de metadados; mantenha a caixa de relações padrão marcada.
 3. Confirme: método `A — CTMC com taxas dos embeddings`, dimensão `128`, `seed` `0`, busca `MCMC + parallel tempering`, passos `200`, burn-in `50`, temperaturas `2`, beta mínimo `0.25`, troca `5`, amostra `5`, NNI `0.3`, SPR `0.2`, ramo inicial `0.1`, `branch_sigma` `0.3`, prior `2.0`.
 4. Clique em **Gerar árvore**. Aguarde (no ambiente de desenvolvimento, cerca de 19 segundos). O status passa por `Lendo o arquivo e executando a inferência…` e termina com `Concluído: A — CTMC, MCMC + PT — log-likelihood -1234.58.` (esse valor é o da execução de referência).
@@ -1293,8 +1296,8 @@ Os roteiros abaixo usam os arquivos reais entregues e os valores padrão da inte
 7. Clique na aba **Logs da reconstrução**. O conteúdo deve ser compatível com o exemplo de 8.1.2: `[início]` com `78 caracteres variáveis`, `[geometria]` com `continuous=17, exclusive=58, ordered=3`, `[MCMC] configuração: passos=200; burn-in=50; temperaturas=2; amostras=30`, cerca de 100 linhas `[MCMC] passo`, `[MCMC] aceitação`, `[busca]`, `[suporte] 71 clados...` e `[consenso] 53 nós`.
 8. Clique na aba **Time-lapse (5 s)**. A reprodução começa sozinha no quadro 1 e avança a cada 5 segundos; no ensaio de referência são 12 quadros, com legendas como `Quadro 1/12 — Início (árvore inicial) · logL -1579.80` e `Quadro 12/12 — Resultado final (melhor árvore) · logL -1234.58 · final`. Experimente **Pausar**, **Reproduzir** e **Reiniciar**.
 9. Volte à aba **Árvore** e use **Enraizar no táxon (outgroup)** com `Alligator mississipiensis`. Deve aparecer `Árvore enraizada em Alligator mississipiensis.`; a topologia não deve mudar e a log-verossimilhança não é recalculada. Volte para **Raiz original**. Observe que o seletor de árvore e o seletor de raiz podem ser redefinidos ao trocar a árvore exibida.
-10. Clique em **Baixar JSON** e abra o arquivo `resultado-specmat.json` em um editor de texto. Confirme `model: "ctmc"`, `search: "mcmc"`, `labels` com 29 espécies, `logs`, `timeline`, `tree`, `consensus` e `result.stats.log_likelihood`.
-11. Use **Encerrar** na janela do specmat ao terminar.
+10. Clique em **Baixar JSON** e abra o arquivo `resultado-filomaid.json` em um editor de texto. Confirme `model: "ctmc"`, `search: "mcmc"`, `labels` com 29 espécies, `logs`, `timeline`, `tree`, `consensus` e `result.stats.log_likelihood`.
+11. Use **Encerrar** na janela do FILO MAID ao terminar.
 
 **Critérios de verificação do Roteiro A:**
 
@@ -1494,10 +1497,10 @@ O executável não tem assinatura digital; por isso o SmartScreen pode exibi-lo.
 Sim. O executável é um onefile do PyInstaller: na primeira abertura ele descompacta os componentes em uma pasta temporária. Depois que a janela aparece, o cálculo começa quando você clica em **Gerar árvore**. A demora de abertura não é o tempo da análise.
 
 **O navegador não abriu. O que faço?**
-Use o botão **Abrir no navegador** na janela do specmat ou **Copiar link** e cole o endereço em um navegador moderno. O endereço muda de execução para execução (porta livre). Se a página estiver em branco, tente recarregar ou outro navegador e confirme que a janela do specmat continua aberta.
+Use o botão **Abrir no navegador** na janela do FILO MAID ou **Copiar link** e cole o endereço em um navegador moderno. O endereço muda de execução para execução (porta livre). Se a página estiver em branco, tente recarregar ou outro navegador e confirme que a janela do FILO MAID continua aberta.
 
-**Posso fechar a janela do specmat enquanto uso a interface?**
-Não. Fechar a janela (ou clicar em **Encerrar**) desliga o servidor local; a interface deixa de responder. Você pode fechar a **aba do navegador** e reabrir com **Abrir no navegador**, desde que a janela do specmat permaneça aberta. Recarregar a página perde os resultados em tela.
+**Posso fechar a janela do FILO MAID enquanto uso a interface?**
+Não. Fechar a janela (ou clicar em **Encerrar**) desliga o servidor local; a interface deixa de responder. Você pode fechar a **aba do navegador** e reabrir com **Abrir no navegador**, desde que a janela do FILO MAID permaneça aberta. Recarregar a página perde os resultados em tela.
 
 **A janela mostra “versão 1.0.0-alpha.1”. É a alpha 1.0?**
 Sim. `1.0.0-alpha.1` é a versão interna do pacote Python e aparece na janela; o pacote de testers, o `LEIA-ME.txt` e este manual usam o rótulo curto **alpha 1.0**. Ao relatar um problema, você pode mencionar os dois rótulos.
@@ -1506,7 +1509,7 @@ Sim. `1.0.0-alpha.1` é a versão interna do pacote Python e aparece na janela; 
 Não para o uso normal. O executável já contém o Python, o backend e o frontend; a pasta `dados/` traz os arquivos de exemplo. A interface é local e não há chamadas a CDNs, fontes externas ou serviços de terceiros. O servidor escuta apenas em `127.0.0.1`.
 
 **Meus dados são enviados para algum servidor externo?**
-Não. O navegador envia o texto do CSV apenas para o servidor local do specmat em `127.0.0.1`. Não há telemetria nem envio pela internet no fluxo da interface.
+Não. O navegador envia o texto do CSV apenas para o servidor local do FILO MAID em `127.0.0.1`. Não há telemetria nem envio pela internet no fluxo da interface.
 
 **Funciona no macOS ou Linux?**
 O pacote de testers é um executável Windows. O projeto Python pode ser executado em outros sistemas por quem tem o código-fonte, mas isso não faz parte do pacote entregue nem deste roteiro de testes.
@@ -1517,7 +1520,7 @@ O pacote de testers é um executável Windows. O projeto Python pode ser executa
 `dados/homologos_matriz_presenca.csv`, com os padrões e método A (CTMC) + MCMC. É o teste descrito em 4.2 e 10.1. O CSV longo `dados/homologos_frases_para_embedding.csv` também funciona nos modelos A/B porque tem a coluna `state`.
 
 **O seletor de arquivos não mostra meu CSV. Por quê?**
-O campo aceita `.csv` e `text/csv`. Confirme que o arquivo tem extensão `.csv` e que você navegou até a pasta correta. Se você editou em um programa que mudou a extensão, renomeie para `.csv`. O botão **Abrir pasta de dados** na janela do specmat abre a pasta de exemplos.
+O campo aceita `.csv` e `text/csv`. Confirme que o arquivo tem extensão `.csv` e que você navegou até a pasta correta. Se você editou em um programa que mudou a extensão, renomeie para `.csv`. O botão **Abrir pasta de dados** na janela do FILO MAID abre a pasta de exemplos.
 
 **Posso editar os arquivos em `dados/`?**
 Sim, são arquivos comuns; guarde uma cópia antes. Mas lembre-se: o aplicativo não lê a cópia externa do dicionário de frases embutido para a rota da matriz, nem a cópia externa das relações padrão. Para usar suas frases em modelos A/B, envie um CSV longo; para usar suas relações, envie o CSV de metadados. O app não grava nada em `dados/`.
@@ -1640,7 +1643,7 @@ O log `[início]` registra os valores **solicitados**; o resumo (`Backend`) e o 
 | `ValueError: componente polimorfico ...; use polymorphism='mean', 'missing' ou 'distribution'` | Fusão com `polimorfismo=error` e componente com mais de uma frase | Troque a política de polimorfismo ou corrija os dados |
 | `ValueError: nenhum homologo variavel com estados observados suficiente para os modelos A/B` | Todos os homólogos foram filtrados (poucas espécies/estados) | Verifique os estados e o formato; use dados com variação |
 | `ImportError: backend='numba' solicitado, mas numba nao esta instalado` | Backend Numba explícito nesta build sem Numba | Use `auto` ou `numpy` |
-| Erro de conexão / falha de `fetch` (mensagem do navegador) | Janela/servidor do specmat fechado ou porta mudou | Reabra o app, use a URL atual e tente novamente |
+| Erro de conexão / falha de `fetch` (mensagem do navegador) | Janela/servidor do FILO MAID fechado ou porta mudou | Reabra o app, use a URL atual e tente novamente |
 
 **Por que a fusão terminou com `Stopped: no_candidates` ou com mais de uma árvore?**
 Porque não havia mais nenhuma tripla elegível (por exemplo, os filtros `min_shared`/`min_pair_shared` são altos para dados muito esparsos) ou você definiu `max_rounds`. O resultado pode ser uma floresta (várias raízes). Reduza os filtros/limite ou verifique os dados; não é necessariamente um erro de execução.
@@ -1649,13 +1652,13 @@ Porque não havia mais nenhuma tripla elegível (por exemplo, os filtros `min_sh
 Sim. Preenchê-lo limita o número de fusões e o processo para com `max_rounds`. A árvore resultante pode ser incompleta (floresta) e não deve ser interpretada como uma hierarquia completa. Deixe em branco para executar todas as rodadas.
 
 **Onde está o arquivo JSON baixado?**
-Normalmente na pasta **Downloads** do navegador, com o nome `resultado-specmat.json` (o navegador pode acrescentar um sufixo). A interface não informa o caminho exato; use a pasta de downloads configurada no seu navegador. Se nada foi baixado, verifique se havia um resultado na tela (o botão só funciona após uma execução) e se o navegador não bloqueou o download.
+Normalmente na pasta **Downloads** do navegador, com o nome `resultado-filomaid.json` (o navegador pode acrescentar um sufixo). A interface não informa o caminho exato; use a pasta de downloads configurada no seu navegador. Se nada foi baixado, verifique se havia um resultado na tela (o botão só funciona após uma execução) e se o navegador não bloqueou o download.
 
 **Por que o JSON não contém meu CSV?**
 Por escolha de implementação, o JSON guarda o resultado da inferência (árvore, logs, time-lapse, estatísticas), não o texto bruto dos arquivos de entrada. Guarde separadamente o CSV e o arquivo de metadados para reproduzir. O JSON inclui `labels`, `input` e a geometria/relações usadas, o que ajuda a auditar.
 
 **O que fazer se a página ou a janela travar?**
-Se o cálculo estiver apenas demorando, o status não avança e o botão fica desabilitado; aguarde. Se o app estiver realmente travado, feche a janela pelo X (ou encerre o processo `specmat.exe` no Gerenciador de Tarefas) e abra novamente. Não feche a janela no meio de uma execução se quiser o resultado; não há recuperação automática de uma execução interrompida.
+Se o cálculo estiver apenas demorando, o status não avança e o botão fica desabilitado; aguarde. Se o app estiver realmente travado, feche a janela pelo X (ou encerre o processo `filomaid.exe` no Gerenciador de Tarefas) e abra novamente. Não feche a janela no meio de uma execução se quiser o resultado; não há recuperação automática de uma execução interrompida.
 
 ### 11.5 Interpretação e escopo
 
@@ -1777,7 +1780,7 @@ Esta seção reúne as limitações que afetam a interpretação dos resultados.
 - **Feature hashing:** truque que mapeia tokens em posições fixas de um vetor; usado no baseline da fusão.
 - **IDF:** ponderação que reduz o peso de tokens muito frequentes no corpus.
 - **SVD:** decomposição matricial usada para projetar as features em dimensão menor.
-- **Encoder geométrico:** procedimento próprio do specmat que combina features hashed + IDF + SVD com geometria canônica por relação e âncoras por sujeito.
+- **Encoder geométrico:** procedimento próprio do FILO MAID que combina features hashed + IDF + SVD com geometria canônica por relação e âncoras por sujeito.
 - **Relação `exclusive`:** estados em direções ortogonais; típica de alternativas qualitativas.
 - **Relação `ordered`:** estados em posições igualmente espaçadas em uma reta; típica de caracteres ordinais/merísticos.
 - **Relação `continuous`:** estados nos vértices de um simplex regular (distância máxima entre pares); típica de traços quantitativos contínuos.
@@ -1857,7 +1860,7 @@ Use esta lista como roteiro de teste. Marque cada item como OK, falha ou observa
 
 | # | Área | Procedimento | Critério de aprovação | Resultado |
 |---:|---|---|---|---|
-| 1 | Abertura | Extrair o ZIP em pasta local, executar `specmat.exe`, lidar com o SmartScreen | Janela do specmat aparece; URL local exibida; navegador abre ou **Abrir no navegador** funciona | |
+| 1 | Abertura | Extrair o ZIP em pasta local, executar `filomaid.exe`, lidar com o SmartScreen | Janela do FILO MAID aparece; URL local exibida; navegador abre ou **Abrir no navegador** funciona | |
 | 2 | Launcher | Testar **Copiar link**, **Abrir pasta de dados** e **Encerrar** | Link copiado; pasta `dados` aberta; servidor encerrado ao encerrar | |
 | 3 | Fluxo padrão | Roteiro A (matriz, A — CTMC, MCMC, padrões) | Conclui sem erro; resumo com 29 espécies, H=78, e=128, 78 caracteres e log-likelihood; árvore SVG com 29 folhas | |
 | 4 | Aba Árvore | Hover em folhas/nós; expandir transições e detalhes da busca | Tooltips corretos; transições presentes; detalhes com `geometry` e `search_stats`; tabela de suporte coerente | |
@@ -1894,7 +1897,7 @@ Passos: ...
 Esperado: ...
 Obtido: ...
 Logs: (colar)
-Anexos: resultado-specmat.json; captura de tela
+Anexos: resultado-filomaid.json; captura de tela
 ```
 
 ### 14.2 Apêndice B — testes pela API HTTP local (opcional)
@@ -1910,7 +1913,7 @@ Para testers técnicos, a interface usa uma API HTTP simples no servidor local. 
 | POST | `/api/reroot` | JSON com `csv_text`, `tree` e `root_id` | `{"ok": true, "tree": ...}` |
 
 - Em caso de erro, os endpoints POST devolvem HTTP 400 com `{"ok": false, "error": "<Tipo>: <mensagem>"}`. O frontend transforma isso em `Erro: ...`.
-- O endpoint `/api/health` é útil para confirmar que o servidor subiu (por exemplo, ao executar `specmat.exe --no-gui --no-browser --port 8765`).
+- O endpoint `/api/health` é útil para confirmar que o servidor subiu (por exemplo, ao executar `filomaid.exe --no-gui --no-browser --port 8765`).
 - O servidor não tem autenticação e escuta em `127.0.0.1` por padrão. Não o exponha em rede; testes pela API devem ser feitos na mesma máquina.
 - A interface envia explicitamente todas as opções do formulário. Se você chamar a API diretamente e omitir chaves, o backend aplica **defaults internos que podem diferir dos defaults da interface** (por exemplo, o webapp usa 400 passos MCMC se `mcmc_steps` não for enviado, enquanto o formulário envia 200). Para reproduzir uma execução da interface via API, envie as mesmas opções ou use o JSON/logs da própria interface como referência.
 - Exemplo de verificação de saúde (servidor iniciado em `--no-gui --no-browser --port 8765`):
@@ -1942,20 +1945,20 @@ O exemplo acima é uma chamada curta de fumaça; ele não reproduz necessariamen
 | `frontend/index.html` | Estrutura do formulário, grupos de opções, abas e controles de resultado |
 | `frontend/app.js` | Montagem das opções enviadas, renderização da árvore, abas, time-lapse, re-enraizamento, download |
 | `frontend/styles.css` | Estilos da interface |
-| `specmat/webapp.py` | Servidor HTTP, parsers de CSV, orquestração, anotação de parsimônia, re-enraizamento, logs e time-lapse |
-| `specmat/launcher.py` | Janela Tkinter, servidor local em thread, botões, abertura do navegador, encerramento |
-| `specmat/__init__.py` | Versão interna do pacote (`1.0.0-alpha.1`) |
-| `specmat/geometry.py` | Parser de metadados, encoder geométrico (features, IDF, SVD, sujeitos, relações, normas) |
-| `specmat/likelihood.py` | Dataset de caracteres, modelo A (CTMC) e modelo B (BM/OU), filtros e verossimilhanças |
-| `specmat/tree_search.py` | MCMC com PT, ML com annealing, bootstrap, suporte, consenso, conversão para exibição, Newick |
-| `specmat/state_data.py` | Parsers de matriz/longo para A/B, catálogo de frases e observações |
-| `specmat/config.py` | Configuração e validação da fusão legada |
-| `specmat/embeddings.py` | Provedor de hashing, leitura de registros de frases, polimorfismo |
-| `specmat/search.py` | Laço de fusão com heap incremental |
-| `specmat/numba_backend.py` | Integração opcional com Numba (não incluída no executável) |
+| `filomaid/webapp.py` | Servidor HTTP, parsers de CSV, orquestração, anotação de parsimônia, re-enraizamento, logs e time-lapse |
+| `filomaid/launcher.py` | Janela Tkinter, servidor local em thread, botões, abertura do navegador, encerramento |
+| `filomaid/__init__.py` | Versão interna do pacote (`1.0.0-alpha.1`) |
+| `filomaid/geometry.py` | Parser de metadados, encoder geométrico (features, IDF, SVD, sujeitos, relações, normas) |
+| `filomaid/likelihood.py` | Dataset de caracteres, modelo A (CTMC) e modelo B (BM/OU), filtros e verossimilhanças |
+| `filomaid/tree_search.py` | MCMC com PT, ML com annealing, bootstrap, suporte, consenso, conversão para exibição, Newick |
+| `filomaid/state_data.py` | Parsers de matriz/longo para A/B, catálogo de frases e observações |
+| `filomaid/config.py` | Configuração e validação da fusão legada |
+| `filomaid/embeddings.py` | Provedor de hashing, leitura de registros de frases, polimorfismo |
+| `filomaid/search.py` | Laço de fusão com heap incremental |
+| `filomaid/numba_backend.py` | Integração opcional com Numba (não incluída no executável) |
 | `README.md`, `LEIA-ME-TESTERS.txt` | Documentação de projeto e guia curto de testers |
 | `homologos_*` (CSVs e NOTES) | Dados, metadados e justificativas de classificação |
-| `scripts/build_windows_exe.ps1`, `dist/specmat-windows.zip` | Script de build e pacote de testers |
+| `scripts/build_windows_exe.ps1`, `dist/filomaid-windows.zip` | Script de build e pacote de testers |
 
 Os arquivos acima foram apenas inspecionados para elaborar o manual; este trabalho não os modificou.
 
@@ -1974,7 +1977,7 @@ Os arquivos acima foram apenas inspecionados para elaborar o manual; este trabal
 | CSV longo: homólogos com 2 / 3 estados | 65 / 13 |
 | CSV longo: linhas com `note` preenchida | 5 |
 
-**Empacotamento.** O pacote de testers contém `specmat.exe`, `LEIA-ME.txt`, a pasta `dados/` (4 arquivos) e os dois arquivos deste manual. O script de build atual copia os manuais para a pasta do pacote quando eles estão presentes; a montagem do ZIP é responsabilidade da equipe de build. O executável desta edição identifica-se internamente como versão `1.0.0-alpha.1`.
+**Empacotamento.** O pacote de testers contém `filomaid.exe`, `LEIA-ME.txt`, a pasta `dados/` (4 arquivos) e os dois arquivos deste manual. O script de build atual copia os manuais para a pasta do pacote quando eles estão presentes; a montagem do ZIP é responsabilidade da equipe de build. O executável desta edição identifica-se internamente como versão `1.0.0-alpha.1`.
 
 **Verificações de comportamento nos dados de referência:**
 
@@ -1994,7 +1997,7 @@ B20E3F1054D86296969640BAB22F0C8D68519853EC2166E41832B5C7F88BDDA3  homologos_fras
 37CCD1E7A065A82C6F6FD6531A701569E0C010A095E6A5C7DD6950EF85707C77  homologos_relacoes_estados_NOTES.md
 ```
 
-**Reconstrução do pacote (para a equipe do projeto):** o script `scripts/build_windows_exe.ps1` usa um Python 3.12 local configurado no próprio script, cria/usa um ambiente virtual temporário, instala PyInstaller e NumPy, gera um executável `--onefile --windowed` chamado `specmat` com `run_specmat.py`, exclui o módulo `numba`, embute `frontend/`, `homologos_frases_para_embedding.csv` e `homologos_relacoes_estados.csv`, monta a pasta `dist/specmat-windows/` com `LEIA-ME.txt`, `dados/` (matriz, CSV longo, relações e notas), copia os dois arquivos do manual quando presentes e compacta `dist/specmat-windows.zip`. Comando documentado no projeto:
+**Reconstrução do pacote (para a equipe do projeto):** o script `scripts/build_windows_exe.ps1` usa um Python 3.12 local configurado no próprio script, cria/usa um ambiente virtual temporário, instala PyInstaller e NumPy, gera um executável `--onefile --windowed` chamado `FILO MAID` com `run_filomaid.py`, exclui o módulo `numba`, embute `frontend/`, `homologos_frases_para_embedding.csv` e `homologos_relacoes_estados.csv`, monta a pasta `dist/filomaid-windows/` com `LEIA-ME.txt`, `dados/` (matriz, CSV longo, relações e notas), copia os dois arquivos do manual quando presentes e compacta `dist/filomaid-windows.zip`. Comando documentado no projeto:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\build_windows_exe.ps1

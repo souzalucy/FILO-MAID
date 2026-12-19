@@ -1,4 +1,4 @@
-"""specmat: representacao estruturada e esparsa por homologos.
+"""FILO MAID: representacao estruturada e esparsa por homologos.
 
 Camada Python/NumPy de orquestracao. Os lacos irregulares (candidatas,
 avaliacao ordinal, heap) podem ser substituidos por kernels nativos

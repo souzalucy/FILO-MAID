@@ -1026,7 +1026,7 @@ def _likelihood_timeline(outcome, labels: list[str]) -> list[dict]:
 
 
 class _Handler(BaseHTTPRequestHandler):
-    server_version = "specmat-web/0.1"
+    server_version = "filomaid-web/1.0"
 
     def _send_json(self, status: int, payload: dict) -> None:
         data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -1118,7 +1118,7 @@ def build_server(host: str = "127.0.0.1", port: int = 8000) -> ThreadingHTTPServ
 
 def serve(host: str = "127.0.0.1", port: int = 8000) -> None:
     server = build_server(host, port)
-    print(f"specmat web em http://{host}:{server.server_address[1]}")
+    print(f"FILO MAID em http://{host}:{server.server_address[1]}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

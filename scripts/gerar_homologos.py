@@ -1288,7 +1288,7 @@ def main() -> None:
         "- **Separe dois canais:** (i) máscara de presença P(i,h); (ii) "
         "embedding da frase presente. Compare duas espécies apenas nos "
         "homólogos com P=1 em ambas e normalize pela sobreposição. No "
-        "`specmat`, `D_geo` usa a soma por pares `h ∈ O_i ∩ O_j` e `D_ord` "
+        "`FILO MAID`, `D_geo` usa a soma por pares `h ∈ O_i ∩ O_j` e `D_ord` "
         "usa a interseção comum dos três; a máscara já impede que a ausência "
         "seja somada como similaridade.\n"
         "- **Evite vetor zero como 'ausente' sem máscara.** O vetor zero tem "

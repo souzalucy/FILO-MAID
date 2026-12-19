@@ -7,11 +7,11 @@
 | Versão | 1.1 |
 | Data | 14/12/2026 |
 | Escopo | Escolha de linguagem, arquitetura de código, algoritmos, testes e roadmap para implementar a proposta |
-| Status | Implementação inicial (Python/NumPy) em `specmat/` |
+| Status | Implementação inicial (Python/NumPy) em `filomaid/` |
 
 ---
 
-> **Nota de status (14/12/2026).** A implementação está em [`specmat/`](./specmat) (testes em [`tests/`](./tests), uso no [`README.md`](./README.md)). A camada Python/NumPy cobre M1–M3 e M5 (CLI, NPZ, plano de memória, oráculo/paridade). Decisões aplicadas: **D1 = (a) soma por pares**; **escore estático** `geo + lam*ord` (sem normalização por rodada, para manter a heap incremental exata); **máscara única** `union`/`intersection`, default `union`. Redução ordinal (`pca_axis`, `centroid`, `projection`) e resumo ordinal (`strict_fraction`, `dominance`) são configuráveis. **Numba foi instalado e integrado** (kernels para `D_ord` em lote e enumeração de triângulos/incrementais; fallback `backend="numpy"`). Também foram adicionados a interface plugável de embeddings e o comando `sensitivity`; a construção da tabela esparsa de pares e um kernel C++ opcional permanecem como otimizações futuras.
+> **Nota de status (14/12/2026).** A implementação está em [`filomaid/`](./FILO MAID) (testes em [`tests/`](./tests), uso no [`README.md`](./README.md)). A camada Python/NumPy cobre M1–M3 e M5 (CLI, NPZ, plano de memória, oráculo/paridade). Decisões aplicadas: **D1 = (a) soma por pares**; **escore estático** `geo + lam*ord` (sem normalização por rodada, para manter a heap incremental exata); **máscara única** `union`/`intersection`, default `union`. Redução ordinal (`pca_axis`, `centroid`, `projection`) e resumo ordinal (`strict_fraction`, `dominance`) são configuráveis. **Numba foi instalado e integrado** (kernels para `D_ord` em lote e enumeração de triângulos/incrementais; fallback `backend="numpy"`). Também foram adicionados a interface plugável de embeddings e o comando `sensitivity`; a construção da tabela esparsa de pares e um kernel C++ opcional permanecem como otimizações futuras.
 
 ---
 
@@ -100,7 +100,7 @@ D1–D4 estão fechadas na primeira implementação, com as opções relevantes 
 ## 3. Arquitetura de módulos
 
 ```
-specmat/                       # nome de trabalho
+filomaid/                       # nome de trabalho
 ├── config.py                  # dataclass Config + carga de YAML validada
 ├── representation.py          # CSR esparso, máscaras, bitsets, invariantes
 ├── index.py                   # índice invertido h → espécies; m_h; pair counts
@@ -111,7 +111,7 @@ specmat/                       # nome de trabalho
 ├── search.py                  # heap, avaliação lazy, laço de rodadas, versionamento
 ├── backend.py                 # enumeração nativa (Numba) + kernel C++ opcional
 ├── diagnostics.py             # ρ, histograma de m_h, pico de memória, latência
-├── cli.py                     # `specmat run|validate|bench`
+├── cli.py                     # `filomaid run|validate|bench`
 └── _core/                     # C++ (fase final)
     ├── CMakeLists.txt
     ├── store.hpp / store.cpp
@@ -539,7 +539,7 @@ repo/
 ├── README.md
 ├── configs/
 │   └── default.yaml
-├── src/specmat/
+├── src/filomaid/
 │   ├── config.py          representation.py   index.py
 │   ├── ordinal.py         candidates.py       metrics.py
 │   ├── fusion.py          search.py           backend.py
@@ -560,13 +560,13 @@ Comandos-alvo:
 
 ```bash
 # preparação/validação dos dados
-python -m specmat validate --config configs/default.yaml --input data/
+python -m filomaid validate --config configs/default.yaml --input data/
 
 # execução completa
-python -m specmat run --config configs/default.yaml --out results/
+python -m filomaid run --config configs/default.yaml --out results/
 
 # benchmark/paridade
-python -m specmat bench --config configs/default.yaml --backend numpy,numba
+python -m filomaid bench --config configs/default.yaml --backend numpy,numba
 pytest -q
 ```
 

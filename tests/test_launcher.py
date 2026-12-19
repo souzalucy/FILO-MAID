@@ -1,7 +1,7 @@
 import json
 import urllib.request
 
-from specmat.launcher import _shutdown, _start_server
+from filomaid.launcher import _shutdown, _start_server
 
 
 def test_launcher_starts_local_server():

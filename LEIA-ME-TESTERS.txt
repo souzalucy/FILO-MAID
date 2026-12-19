@@ -1,16 +1,16 @@
-specmat — aplicativo Windows
+FILO MAID — aplicativo Windows
 =============================
 
 Versão alpha 1.0
 
 Como abrir
 ----------
-1. Extraia o arquivo specmat-windows.zip.
-2. Execute specmat.exe (duplo clique).
+1. Extraia o arquivo filomaid-windows.zip.
+2. Execute filomaid.exe (duplo clique).
 3. O navegador padrão abre a interface local em http://127.0.0.1:<porta>.
 4. Se o navegador não abrir, use o botão "Abrir no navegador" na janela do
-   specmat ou copie o link exibido.
-5. Feche a janela do specmat para encerrar o servidor local.
+   FILO MAID ou copie o link exibido.
+5. Feche a janela do FILO MAID para encerrar o servidor local.
 
 Não precisa instalar Python, navegador específico ou acessar a internet.
 O aplicativo roda um servidor apenas em 127.0.0.1 (máquina local).

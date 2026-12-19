@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
-from specmat.config import Config
-from specmat.ordinal import prepare_ordinal
-from specmat.store import SpeciesStore
-from specmat.synthetic import generate_dataset
+from filomaid.config import Config
+from filomaid.ordinal import prepare_ordinal
+from filomaid.store import SpeciesStore
+from filomaid.synthetic import generate_dataset
 
 
 def make_store(n=8, H=10, e=4, seed=3, core=3, density=0.4):

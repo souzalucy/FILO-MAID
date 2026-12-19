@@ -6,7 +6,7 @@ if (-not (Test-Path -LiteralPath $Python312)) {
     throw "Python 3.12 nao encontrado em $Python312"
 }
 
-$Venv = Join-Path $env:TEMP 'specmat-build-venv'
+$Venv = Join-Path $env:TEMP 'filomaid-build-venv'
 $VenvPython = Join-Path $Venv 'Scripts\python.exe'
 if (-not (Test-Path -LiteralPath $VenvPython)) {
     & $Python312 -m venv $Venv
@@ -25,9 +25,9 @@ Push-Location $Root
 try {
     & $VenvPython -m PyInstaller `
         --noconfirm --clean --onefile --windowed `
-        --name specmat `
+        --name filomaid `
         --paths $Root `
-        --collect-submodules specmat `
+        --collect-submodules filomaid `
         --add-data "$Frontend;frontend" `
         --add-data "$PhraseCsv;." `
         --add-data "$RelationsCsv;." `
@@ -35,7 +35,7 @@ try {
         --distpath $Dist `
         --workpath $BuildWork `
         --specpath $BuildWork `
-        run_specmat.py
+        run_filomaid.py
     if ($LASTEXITCODE -ne 0) {
         throw "PyInstaller falhou com codigo $LASTEXITCODE"
     }
@@ -43,14 +43,14 @@ try {
     Pop-Location
 }
 
-$Bundle = Join-Path $Dist 'specmat-windows'
+$Bundle = Join-Path $Dist 'filomaid-windows'
 if (Test-Path -LiteralPath $Bundle) {
     Remove-Item -LiteralPath $Bundle -Recurse -Force
 }
 New-Item -ItemType Directory -Force -Path $Bundle | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $Bundle 'dados') | Out-Null
 
-Copy-Item -LiteralPath (Join-Path $Dist 'specmat.exe') -Destination $Bundle -Force
+Copy-Item -LiteralPath (Join-Path $Dist 'filomaid.exe') -Destination $Bundle -Force
 Copy-Item -LiteralPath (Join-Path $Root 'LEIA-ME-TESTERS.txt') -Destination (Join-Path $Bundle 'LEIA-ME.txt') -Force
 $DataFiles = @(
     'homologos_matriz_presenca.csv',
@@ -72,12 +72,12 @@ foreach ($Name in $ManualFiles) {
     }
 }
 
-$Zip = Join-Path $Dist 'specmat-windows.zip'
+$Zip = Join-Path $Dist 'filomaid-windows.zip'
 if (Test-Path -LiteralPath $Zip) {
     Remove-Item -LiteralPath $Zip -Force
 }
 Compress-Archive -Path $Bundle -DestinationPath $Zip -CompressionLevel Optimal -Force
 
-Write-Output "EXE:  $(Join-Path $Dist 'specmat.exe')"
+Write-Output "EXE:  $(Join-Path $Dist 'filomaid.exe')"
 Write-Output "ZIP:  $Zip"
 Write-Output "BUNDLE: $Bundle"

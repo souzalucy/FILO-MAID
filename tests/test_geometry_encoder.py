@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from specmat.geometry import (
+from filomaid.geometry import (
     GeometricEncoder,
     StateRelation,
     normalize_relation,

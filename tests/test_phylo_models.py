@@ -1,16 +1,16 @@
 import numpy as np
 
-from specmat.geometry import GeometricEncoder, StateRelation
-from specmat.likelihood import (
+from filomaid.geometry import GeometricEncoder, StateRelation
+from filomaid.likelihood import (
     CTMCModel,
     Character,
     ContinuousTraitModel,
     LikelihoodDataset,
     _affine_coordinates,
 )
-from specmat.state_data import CharacterInput
-from specmat.tree import PhyloTree
-from specmat.tree_search import (
+from filomaid.state_data import CharacterInput
+from filomaid.tree import PhyloTree
+from filomaid.tree_search import (
     consensus_tree_display,
     display_tree,
     run_mcmc,

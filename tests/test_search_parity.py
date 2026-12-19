@@ -3,12 +3,12 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from specmat.candidates import build_adjacency, enumerate_triples
-from specmat.config import Config
-from specmat.fusion import fuse
-from specmat.metrics import score_triples, tie_key
-from specmat.pairs import build_pair_table
-from specmat.search import Pipeline
+from filomaid.candidates import build_adjacency, enumerate_triples
+from filomaid.config import Config
+from filomaid.fusion import fuse
+from filomaid.metrics import score_triples, tie_key
+from filomaid.pairs import build_pair_table
+from filomaid.search import Pipeline
 
 from _util import fresh_store, make_store, prepare
 

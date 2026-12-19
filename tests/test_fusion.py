@@ -2,11 +2,11 @@ from __future__ import annotations
 
 import numpy as np
 
-from specmat.candidates import build_adjacency, enumerate_triples
-from specmat.config import Config
-from specmat.fusion import fuse
-from specmat.metrics import score_triples
-from specmat.pairs import build_pair_table
+from filomaid.candidates import build_adjacency, enumerate_triples
+from filomaid.config import Config
+from filomaid.fusion import fuse
+from filomaid.metrics import score_triples
+from filomaid.pairs import build_pair_table
 
 from _util import make_store, prepare
 
@@ -22,8 +22,8 @@ def test_centroid_fusion_union():
         np.array([[3.0, 0.0], [0.0, 3.0], [5.0, 5.0]]),
         np.array([[5.0, 0.0], [7.0, 7.0]]),
     ]
-    from specmat.store import SpeciesStore
-    from specmat.ordinal import prepare_ordinal
+    from filomaid.store import SpeciesStore
+    from filomaid.ordinal import prepare_ordinal
 
     store = SpeciesStore.from_lists(supports, vectors, H=3, e=2)
     cfg = Config(
@@ -59,8 +59,8 @@ def test_intersection_mask_fusion():
         np.array([[3.0, 0.0], [0.0, 3.0], [5.0, 5.0]]),
         np.array([[5.0, 0.0], [7.0, 7.0], [9.0, 0.0], [2.0, 2.0]]),
     ]
-    from specmat.store import SpeciesStore
-    from specmat.ordinal import prepare_ordinal
+    from filomaid.store import SpeciesStore
+    from filomaid.ordinal import prepare_ordinal
 
     store = SpeciesStore.from_lists(supports, vectors, H=4, e=2)
     cfg = Config(
@@ -80,8 +80,8 @@ def test_intersection_mask_fusion():
 
 
 def test_medoid_fusion():
-    from specmat.store import SpeciesStore
-    from specmat.ordinal import prepare_ordinal
+    from filomaid.store import SpeciesStore
+    from filomaid.ordinal import prepare_ordinal
 
     supports = [np.array([0]), np.array([0]), np.array([0])]
     vectors = [

@@ -5,13 +5,13 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from specmat.config import Config
-from specmat.embeddings import CallableEmbeddingProvider, store_from_phrase_records
-from specmat.metrics import support_overlap_scores, score_triples
-from specmat.numba_backend import numba_available
-from specmat.search import Pipeline
-from specmat.synthetic import generate_dataset
-from specmat.store import SpeciesStore
+from filomaid.config import Config
+from filomaid.embeddings import CallableEmbeddingProvider, store_from_phrase_records
+from filomaid.metrics import support_overlap_scores, score_triples
+from filomaid.numba_backend import numba_available
+from filomaid.search import Pipeline
+from filomaid.synthetic import generate_dataset
+from filomaid.store import SpeciesStore
 
 from _util import fresh_store, prepare
 
@@ -88,7 +88,7 @@ def test_missing_penalty_and_min_overlap():
         pair_storage="dense",
     )
     prepare(store, cfg)
-    from specmat.pairs import build_pair_table
+    from filomaid.pairs import build_pair_table
 
     table = build_pair_table(store, cfg)
     tri = np.array([[0, 1, 2]], dtype=np.int64)

@@ -1,4 +1,7 @@
-# specmat — implementação híbrida Python/NumPy/Numba (alpha 1.0)
+# FILO MAID — implementação híbrida Python/NumPy/Numba (alpha 1.0)
+
+**Filogenia Integrada por Linguagem e Ontologia — Modelagem Assistida por
+Inferência de Descrições**
 
 Implementação da proposta [proposta-representacao-estruturada-esparsa.md](./proposta-representacao-estruturada-esparsa.md)
 e do [plano de implementação](./plano-implementacao-representacao-estruturada-esparsa.md):
@@ -16,7 +19,7 @@ vetores estruturados e esparsos por homólogo, fusão aglomerativa de triplas,
 - **Interface de embeddings plugável**: `HashingEmbeddingProvider` (baseline
   offline), `CallableEmbeddingProvider` e `SentenceTransformerProvider`
   opcional; carga de registros `(espécie, homólogo, frase)` e CSV.
-- **Estudo de sensibilidade** via `specmat sensitivity` (λ, τ, φ, scorer,
+- **Estudo de sensibilidade** via `filomaid sensitivity` (λ, τ, φ, scorer,
   máscara e fusão) com comparação ao baseline.
 - **Distribuições de estados e incerteza**: polimorfismo representado como
   distribuição discreta (vetores + pesos), com escore esperado, propagação na
@@ -32,7 +35,7 @@ vetores estruturados e esparsos por homólogo, fusão aglomerativa de triplas,
   (consenso/suporte) e máxima verossimilhança com multi-start, annealing,
   otimização de ramos e bootstrap opcional.
 - **Frontend web** com upload de matriz/CSV de frases e visualização SVG da
-  árvore (`python -m specmat serve`), com seleção de modelo e configurações.
+  árvore (`python -m filomaid serve`), com seleção de modelo e configurações.
 - 74 testes (paridade incremental × recálculo integral, backends NumPy/Numba,
   métricas, fusão, armazenamento denso/esparso, embeddings, sensibilidade,
   dados ausentes, polimorfismo, distribuições/incerteza, modelos A/B, encoder
@@ -57,7 +60,7 @@ vetores estruturados e esparsos por homólogo, fusão aglomerativa de triplas,
 ## Frontend web
 
 ```bash
-python -m specmat serve --host 127.0.0.1 --port 8000
+python -m filomaid serve --host 127.0.0.1 --port 8000
 ```
 
 Abra `http://127.0.0.1:8000`. A página aceita:
@@ -93,7 +96,7 @@ transições por ramo, detalhes da busca/suporte e, quando houver MCMC/bootstrap
 o seletor entre “Melhor árvore” e “Consenso de maioria”. O JSON completo pode
 ser baixado. Arquivos: [frontend/index.html](./frontend/index.html),
 [frontend/app.js](./frontend/app.js), [frontend/styles.css](./frontend/styles.css)
-e [specmat/webapp.py](./specmat/webapp.py).
+e [filomaid/webapp.py](./filomaid/webapp.py).
 
 Na área de resultado há três abas de visualização:
 
@@ -138,7 +141,7 @@ Eles aceitam a matriz (`species,1,2,...`) ou o CSV longo com coluna `state`
 
 ### Encoder geométrico
 
-[specmat/geometry.py](./specmat/geometry.py) ajusta um encoder linear próprio
+[filomaid/geometry.py](./filomaid/geometry.py) ajusta um encoder linear próprio
 a partir do texto:
 
 1. features hashed (palavras + n-gramas de caracteres) com IDF calculada no
@@ -227,7 +230,7 @@ estados.
 
 ### Busca e validação
 
-[specmat/tree_search.py](./specmat/tree_search.py) implementa:
+[filomaid/tree_search.py](./filomaid/tree_search.py) implementa:
 
 - **MCMC**: árvore binária não enraizada com comprimentos de ramo, propostas
   NNI, SPR e ramo; **parallel tempering** com \(n\) temperaturas; coleta da
@@ -252,17 +255,17 @@ transformer) e pode ser trocado por um provider semântico se desejado.
 
 O aplicativo empacotado para testers está em:
 
-- `dist\specmat-windows.zip` — pacote portátil contendo `specmat.exe`, o
+- `dist\filomaid-windows.zip` — pacote portátil contendo `filomaid.exe`, o
   `LEIA-ME.txt` e a pasta `dados\`;
-- `dist\specmat-windows\specmat.exe` — executável avulso;
-- `dist\specmat.exe` — cópia do executável onefile.
+- `dist\filomaid-windows\filomaid.exe` — executável avulso;
+- `dist\filomaid.exe` — cópia do executável onefile.
 
 Esta distribuição corresponde à versão **alpha 1.0**. O pacote inclui o manual
 completo em [MANUAL_USUARIO_ALPHA_1.0.html](./MANUAL_USUARIO_ALPHA_1.0.html) e
 [MANUAL_USUARIO_ALPHA_1.0.md](./MANUAL_USUARIO_ALPHA_1.0.md) (além do
 `LEIA-ME.txt`).
 
-O executável é um **launcher desktop** ([specmat/launcher.py](./specmat/launcher.py)):
+O executável é um **launcher desktop** ([filomaid/launcher.py](./filomaid/launcher.py)):
 inicia o servidor local em `127.0.0.1` em uma porta livre, abre uma janela com
 a URL (botões “Abrir no navegador”, “Copiar link”, “Abrir pasta de dados” e
 “Encerrar”) e abre o navegador padrão automaticamente. Não é necessário ter
@@ -276,11 +279,11 @@ powershell -ExecutionPolicy Bypass -File scripts\build_windows_exe.ps1
 ```
 
 O script cria um venv temporário com PyInstaller/NumPy, gera o `.exe`, monta a
-pasta `dist\specmat-windows\` com `LEIA-ME.txt` e `dados\` e compacta o ZIP.
+pasta `dist\filomaid-windows\` com `LEIA-ME.txt` e `dados\` e compacta o ZIP.
 Para testar o executável em modo servidor sem janela:
 
 ```powershell
-.\dist\specmat.exe --no-gui --no-browser --port 8765
+.\dist\filomaid.exe --no-gui --no-browser --port 8765
 ```
 
 Os arquivos entregues aos testers incluem `homologos_matriz_presenca.csv`,
@@ -291,26 +294,26 @@ notas de classificação.
 
 ```bash
 # executar em dados sintéticos
-python -m specmat run --n 8 --H 10 --e 4 --density 0.4 --core 3 \
+python -m filomaid run --n 8 --H 10 --e 4 --density 0.4 --core 3 \
   --min-shared 3 --min-pair-shared 3 --pair-storage auto --backend auto \
   --out result.json
 
 # existente: CSV com frases (embeddings por feature hashing; uso de exemplo)
-python -m specmat run --phrase-csv phrases.csv --embed-dim 256 \
+python -m filomaid run --phrase-csv phrases.csv --embed-dim 256 \
   --min-shared 3 --pair-storage dense --out result.json
 
 # plano de memória para um tamanho (sem executar)
-python -m specmat sizes --n 1000 --H 500 --e 128 --density 0.3 --core 3
+python -m filomaid sizes --n 1000 --H 500 --e 128 --density 0.3 --core 3
 
 # estudo de sensibilidade
-python -m specmat sensitivity --n 15 --H 12 --e 4 --density 0.4 --core 3 \
+python -m filomaid sensitivity --n 15 --H 12 --e 4 --density 0.4 --core 3 \
   --lams 0.0,0.5,1.0 --tau-values 2,3,4 \
   --reducers pca_axis,centroid --scorers strict_fraction,dominance \
   --masks union,intersection --fusions centroid,medoid \
   --pair-storage dense --backend auto --out sensitivity.json
 
 # alternativas de codificacao do polimorfismo + estabilidade do agrupamento
-python -m specmat coding-sensitivity --phrase-csv homologos_frases_para_embedding.csv \
+python -m filomaid coding-sensitivity --phrase-csv homologos_frases_para_embedding.csv \
   --embed-dim 256 --codings mean,missing,distribution \
   --pair-storage dense --backend auto --out coding-sensitivity.json
 
@@ -334,10 +337,10 @@ memória e, se houver, o mapa `species_labels`.
 ## Embeddings plugáveis
 
 O pipeline recebe `x_{i,h}` prontos; a geração a partir de texto fica em
-`specmat.embeddings`:
+`filomaid.embeddings`:
 
 ```python
-from specmat.embeddings import (
+from filomaid.embeddings import (
     HashingEmbeddingProvider,
     CallableEmbeddingProvider,
     store_from_phrase_records,
@@ -392,7 +395,7 @@ API pode ser adaptado com `CallableEmbeddingProvider`.
 Exemplo com o CSV de homólogos gerado (IDs 1..78; `H` é inferido como 79):
 
 ```python
-from specmat.embeddings import HashingEmbeddingProvider, load_phrase_csv
+from filomaid.embeddings import HashingEmbeddingProvider, load_phrase_csv
 
 provider = HashingEmbeddingProvider(dim=256)
 store, labels = load_phrase_csv(
@@ -450,7 +453,7 @@ histórico da pipeline expõem:
 O `run` grava esses campos no histórico de cada fusão selecionada; a
 expectativa (`score`) continua sendo usada para ordenar a heap.
 
-## Configuração principal (`specmat.config.Config`)
+## Configuração principal (`filomaid.config.Config`)
 
 | Campo | Default | Efeito |
 |---|---|---|

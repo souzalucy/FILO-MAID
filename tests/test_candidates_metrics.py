@@ -5,10 +5,10 @@ import itertools
 import numpy as np
 import pytest
 
-from specmat.candidates import build_adjacency, enumerate_triples
-from specmat.config import Config
-from specmat.metrics import geo_scores, ordinal_counts, ordinal_scores, score_triples
-from specmat.pairs import build_pair_table
+from filomaid.candidates import build_adjacency, enumerate_triples
+from filomaid.config import Config
+from filomaid.metrics import geo_scores, ordinal_counts, ordinal_scores, score_triples
+from filomaid.pairs import build_pair_table
 
 from _util import brute_ordinal_score, make_store, prepare
 

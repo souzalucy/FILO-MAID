@@ -3,27 +3,27 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from specmat.config import Config
-from specmat.embeddings import (
+from filomaid.config import Config
+from filomaid.embeddings import (
     CallableEmbeddingProvider,
     HashingEmbeddingProvider,
     store_from_phrase_records,
 )
-from specmat.fusion import fuse
-from specmat.metrics import (
+from filomaid.fusion import fuse
+from filomaid.metrics import (
     distribution_score_components,
     score_triples,
     score_triples_stats,
 )
-from specmat.ordinal import prepare_ordinal
-from specmat.pairs import build_pair_table
-from specmat.sensitivity import (
+from filomaid.ordinal import prepare_ordinal
+from filomaid.pairs import build_pair_table
+from filomaid.sensitivity import (
     adjusted_rand_index,
     cluster_stability,
     coding_sensitivity,
     cophenetic_matrix,
 )
-from specmat.store import SpeciesStore
+from filomaid.store import SpeciesStore
 
 
 def _provider_len():

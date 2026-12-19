@@ -3,14 +3,14 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from specmat.patterns import (
+from filomaid.patterns import (
     N_PATTERNS,
     PATTERN_TABLE,
     STRICT_IDS,
     pattern_ids,
     score_from_counts,
 )
-from specmat.store import mask_from_support
+from filomaid.store import mask_from_support
 
 from _util import make_store
 
@@ -46,7 +46,7 @@ def test_pattern_ids_are_symmetric_in_distinct_case():
     assert np.all(ids >= 0)
     # permutar os argumentos nao altera os escores simetricos
     ids2 = pattern_ids(rb, ra, rc)
-    from specmat.patterns import counts_from_patterns
+    from filomaid.patterns import counts_from_patterns
 
     for scorer in ("strict_fraction", "dominance"):
         assert score_from_counts(

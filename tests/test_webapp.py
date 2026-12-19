@@ -6,7 +6,7 @@ import urllib.request
 
 import numpy as np
 
-from specmat.webapp import (
+from filomaid.webapp import (
     annotate_tree,
     build_server,
     build_tree_payload,
@@ -212,6 +212,7 @@ def test_http_server_serves_frontend_and_tree_api():
         with opener.open(base + "/", timeout=5) as response:
             html = response.read().decode("utf-8")
         assert "Gerar árvore" in html
+        assert "FILO MAID" in html
         assert "CTMC" in html
         assert "relations-file" in html
         assert "Logs da reconstrução" in html

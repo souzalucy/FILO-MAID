@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from specmat.config import Config
-from specmat.pairs import build_pair_table
+from filomaid.config import Config
+from filomaid.pairs import build_pair_table
 
 from _util import make_store
 

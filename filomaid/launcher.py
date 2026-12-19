@@ -1,13 +1,13 @@
-"""Launcher desktop do specmat: servidor local + janela de controle.
+"""Launcher desktop do FILO MAID: servidor local + janela de controle.
 
 Uso normal (executavel Windows): duplo clique -> janela com URL, servidor em
 thread e navegador padrao aberto automaticamente.
 
 Tambem pode ser usado em desenvolvimento:
 
-    python -m specmat.launcher
-    python -m specmat.launcher --no-browser --port 0
-    python -m specmat.launcher --no-gui --no-browser --port 8765
+    python -m filomaid.launcher
+    python -m filomaid.launcher --no-browser --port 0
+    python -m filomaid.launcher --no-gui --no-browser --port 8765
 """
 from __future__ import annotations
 
@@ -52,7 +52,7 @@ def _start_server(
         except Exception:
             pass
 
-    thread = threading.Thread(target=run, name="specmat-web", daemon=True)
+    thread = threading.Thread(target=run, name="filomaid-web", daemon=True)
     thread.start()
     started.wait(timeout=5.0)
     display_host = "127.0.0.1" if host in ("0.0.0.0", "::", "") else host
@@ -84,7 +84,7 @@ def _show_error(message: str) -> None:
 
         root = tk.Tk()
         root.withdraw()
-        messagebox.showerror("specmat", message)
+        messagebox.showerror("FILO MAID", message)
         root.destroy()
     except Exception:
         # Em ambiente sem janela, tenta registrar em stderr se existir.
@@ -104,7 +104,7 @@ def _run_gui(server, url: str, auto_open: bool) -> int:
         return 1
 
     root = tk.Tk()
-    root.title("specmat")
+    root.title("FILO MAID")
     root.minsize(560, 260)
     root.geometry("640x280")
     root.protocol("WM_DELETE_WINDOW", lambda: None)
@@ -115,7 +115,7 @@ def _run_gui(server, url: str, auto_open: bool) -> int:
 
     tk.Label(
         frame,
-        text="specmat",
+        text="FILO MAID",
         font=("Segoe UI", 20, "bold"),
         anchor="w",
     ).pack(fill="x")
@@ -186,7 +186,7 @@ def _run_gui(server, url: str, auto_open: bool) -> int:
                 if hasattr(os, "startfile"):
                     os.startfile(str(data_dir))  # type: ignore[attr-defined]
             except Exception:
-                messagebox.showerror("specmat", f"Não foi possível abrir: {data_dir}")
+                messagebox.showerror("FILO MAID", f"Não foi possível abrir: {data_dir}")
 
         tk.Button(
             buttons,
@@ -228,8 +228,8 @@ def _run_gui(server, url: str, auto_open: bool) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="specmat",
-        description="Servidor web local do specmat",
+        prog="filomaid",
+        description="Servidor web local do FILO MAID",
     )
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=0)

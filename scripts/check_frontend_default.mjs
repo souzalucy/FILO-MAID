@@ -3,9 +3,9 @@ import { setTimeout as sleep } from "node:timers/promises";
 
 const edgePath = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
 const port = 9333;
-const base = process.env.SPECMAT_BASE || "http://127.0.0.1:8010";
+const base = process.env.FILOMAID_BASE || "http://127.0.0.1:8010";
 const matrix = "C:\\Users\\souza\\OneDrive\\Desktop\\inferencia_filogenetica\\homologos_matriz_presenca.csv";
-const profile = `${process.env.TEMP || "C:\\Temp"}\\specmat-edge-profile-${Date.now()}`;
+const profile = `${process.env.TEMP || "C:\\Temp"}\\filomaid-edge-profile-${Date.now()}`;
 
 const edge = spawn(
   edgePath,

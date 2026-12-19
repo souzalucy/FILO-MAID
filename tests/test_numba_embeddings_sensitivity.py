@@ -10,20 +10,20 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from specmat.candidates import build_adjacency, enumerate_triples
-from specmat.cli import main
-from specmat.config import Config
-from specmat.embeddings import (
+from filomaid.candidates import build_adjacency, enumerate_triples
+from filomaid.cli import main
+from filomaid.config import Config
+from filomaid.embeddings import (
     CallableEmbeddingProvider,
     HashingEmbeddingProvider,
     store_from_phrase_records,
 )
-from specmat.metrics import ordinal_scores
-from specmat.numba_backend import NumbaOrdinal, NumbaTriangles, numba_available
-from specmat.pairs import build_pair_table
-from specmat.search import Pipeline
-from specmat.sensitivity import grid_from_lists, sensitivity_grid
-from specmat.synthetic import generate_dataset
+from filomaid.metrics import ordinal_scores
+from filomaid.numba_backend import NumbaOrdinal, NumbaTriangles, numba_available
+from filomaid.pairs import build_pair_table
+from filomaid.search import Pipeline
+from filomaid.sensitivity import grid_from_lists, sensitivity_grid
+from filomaid.synthetic import generate_dataset
 
 from _util import fresh_store, make_store, prepare
 
@@ -186,7 +186,7 @@ def test_cli_sensitivity_prints_json(capsys):
 
 
 def test_cli_run_with_phrase_csv(tmp_path=None):
-    tmp = Path.cwd() / f"specmat-test-{uuid.uuid4().hex}"
+    tmp = Path.cwd() / f"FILO MAID-test-{uuid.uuid4().hex}"
     tmp.mkdir()
     try:
         csvpath = tmp / "phrases.csv"

@@ -746,7 +746,7 @@ downloadButton.addEventListener("click", () => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "resultado-specmat.json";
+  a.download = "resultado-filomaid.json";
   document.body.appendChild(a);
   a.click();
   a.remove();

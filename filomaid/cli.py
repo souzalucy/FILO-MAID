@@ -1,4 +1,4 @@
-"""CLI minimo: `specmat run` e `specmat sizes`.
+"""CLI minimo: `filomaid run` e `filomaid sizes`.
 
 Tudo e parametrizado: tamanhos, densidade, politicas, memoria e backend de
 armazenamento. O comando `sizes` imprime o plano de memoria/escolha.
@@ -88,7 +88,7 @@ def _add_common(parser: argparse.ArgumentParser) -> None:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="specmat")
+    parser = argparse.ArgumentParser(prog="filomaid")
     sub = parser.add_subparsers(dest="command", required=True)
 
     run = sub.add_parser("run", help="executa a pipeline")
