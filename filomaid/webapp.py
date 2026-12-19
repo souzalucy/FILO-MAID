@@ -29,6 +29,13 @@ from .tree_search import (
     run_mcmc,
     run_ml,
 )
+from .version import (
+    APP_NAME,
+    RELEASE_DATE,
+    RELEASE_LABEL,
+    VERSION,
+    VERSION_PEP440,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = ROOT / "frontend"
@@ -546,6 +553,8 @@ def _build_fusion_payload(csv_text: str, options: dict) -> dict:
     timeline = _fusion_timeline(labels, result.history, tree)
     return {
         "ok": True,
+        "version": VERSION,
+        "release": RELEASE_LABEL,
         "input": {
             "n_species": len(labels),
             "H": int(store.H),
@@ -721,6 +730,8 @@ def _build_likelihood_payload(
     }
     return {
         "ok": True,
+        "version": VERSION,
+        "release": RELEASE_LABEL,
         "model": model_name,
         "search": search,
         "input": {
@@ -1063,7 +1074,23 @@ class _Handler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802
         path = urllib.parse.urlparse(self.path).path
         if path == "/api/health":
-            self._send_json(200, {"ok": True})
+            self._send_json(
+                200,
+                {"ok": True, "version": VERSION, "release": RELEASE_LABEL},
+            )
+            return
+        if path == "/api/version":
+            self._send_json(
+                200,
+                {
+                    "ok": True,
+                    "name": APP_NAME,
+                    "version": VERSION,
+                    "version_pep440": VERSION_PEP440,
+                    "release": RELEASE_LABEL,
+                    "release_date": RELEASE_DATE,
+                },
+            )
             return
         if path == "/":
             self._serve_file("index.html")

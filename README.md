@@ -1,4 +1,4 @@
-# FILO MAID — implementação híbrida Python/NumPy/Numba (alpha 1.0)
+# FILO MAID — implementação híbrida Python/NumPy/Numba (alpha 1.1)
 
 **Filogenia Integrada por Linguagem e Ontologia — Modelagem Assistida por
 Inferência de Descrições**
@@ -36,10 +36,18 @@ vetores estruturados e esparsos por homólogo, fusão aglomerativa de triplas,
   otimização de ramos e bootstrap opcional.
 - **Frontend web** com upload de matriz/CSV de frases e visualização SVG da
   árvore (`python -m filomaid serve`), com seleção de modelo e configurações.
-- 74 testes (paridade incremental × recálculo integral, backends NumPy/Numba,
+- 76 testes (paridade incremental × recálculo integral, backends NumPy/Numba,
   métricas, fusão, armazenamento denso/esparso, embeddings, sensibilidade,
   dados ausentes, polimorfismo, distribuições/incerteza, modelos A/B, encoder
   geométrico, busca filogenética, frontend/HTTP, CLI, NPZ).
+
+## Versionamento
+
+Versão atual: **1.1.0-alpha.1** (rótulo **alpha 1.1**). A fonte única é
+[filomaid/version.py](./filomaid/version.py); a política de incremento,
+automação e tags está em [VERSIONING.md](./VERSIONING.md), e o histórico de
+mudanças em [CHANGELOG.md](./CHANGELOG.md). A versão é exibida no launcher, no
+cabeçalho do frontend, em `GET /api/version` e em `GET /api/health`.
 
 ## Homólogos e frases por espécie
 
@@ -97,6 +105,10 @@ o seletor entre “Melhor árvore” e “Consenso de maioria”. O JSON complet
 ser baixado. Arquivos: [frontend/index.html](./frontend/index.html),
 [frontend/app.js](./frontend/app.js), [frontend/styles.css](./frontend/styles.css)
 e [filomaid/webapp.py](./filomaid/webapp.py).
+
+O frontend usa identidade visual própria em tons pastéis de rosa e exibe a
+ilustração do produto como logo no cabeçalho, com favicons derivados em
+`frontend/assets/`.
 
 Na área de resultado há três abas de visualização:
 
@@ -256,13 +268,15 @@ transformer) e pode ser trocado por um provider semântico se desejado.
 O aplicativo empacotado para testers está em:
 
 - `dist\filomaid-windows.zip` — pacote portátil contendo `filomaid.exe`, o
-  `LEIA-ME.txt` e a pasta `dados\`;
+  `LEIA-ME.txt`, `VERSION.txt` e a pasta `dados\`;
+- `dist\filomaid-windows-1.1.0-alpha.1.zip` — cópia versionada do pacote;
 - `dist\filomaid-windows\filomaid.exe` — executável avulso;
-- `dist\filomaid.exe` — cópia do executável onefile.
+- `dist\filomaid.exe` — cópia do executável onefile;
+- `dist\filomaid-1.1.0-alpha.1.exe` — cópia versionada do executável.
 
-Esta distribuição corresponde à versão **alpha 1.0**. O pacote inclui o manual
-completo em [MANUAL_USUARIO_ALPHA_1.0.html](./MANUAL_USUARIO_ALPHA_1.0.html) e
-[MANUAL_USUARIO_ALPHA_1.0.md](./MANUAL_USUARIO_ALPHA_1.0.md) (além do
+Esta distribuição corresponde à versão **alpha 1.1**. O pacote inclui o manual
+completo em [MANUAL_USUARIO_ALPHA_1.1.html](./MANUAL_USUARIO_ALPHA_1.1.html) e
+[MANUAL_USUARIO_ALPHA_1.1.md](./MANUAL_USUARIO_ALPHA_1.1.md) (além do
 `LEIA-ME.txt`).
 
 O executável é um **launcher desktop** ([filomaid/launcher.py](./filomaid/launcher.py)):
@@ -278,8 +292,10 @@ Reconstrução:
 powershell -ExecutionPolicy Bypass -File scripts\build_windows_exe.ps1
 ```
 
-O script cria um venv temporário com PyInstaller/NumPy, gera o `.exe`, monta a
-pasta `dist\filomaid-windows\` com `LEIA-ME.txt` e `dados\` e compacta o ZIP.
+O script lê a versão de `filomaid/version.py`, cria um venv temporário com
+PyInstaller/NumPy, gera o `.exe`, monta a pasta `dist\filomaid-windows\` com
+`LEIA-ME.txt`, `VERSION.txt` e `dados\`, compacta o ZIP e cria as cópias
+versionadas.
 Para testar o executável em modo servidor sem janela:
 
 ```powershell

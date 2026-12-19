@@ -779,3 +779,14 @@ timelineRestart.addEventListener("click", () => {
 document.getElementById("model").addEventListener("change", updateOptionVisibility);
 document.getElementById("search").addEventListener("change", updateOptionVisibility);
 updateOptionVisibility();
+
+fetch("/api/version")
+  .then((response) => response.json())
+  .then((data) => {
+    if (!data || !data.ok) return;
+    const target = document.getElementById("app-version");
+    if (target) target.textContent = data.release || data.version || "";
+  })
+  .catch(() => {
+    // A versão estática do HTML permanece como fallback.
+  });

@@ -8,6 +8,24 @@ avaliacao ordinal, heap) podem ser substituidos por kernels nativos
 from .config import Config
 from .patterns import STRICT_IDS, score_from_counts
 from .store import SpeciesStore
+from .version import (
+    APP_NAME,
+    RELEASE_DATE,
+    RELEASE_LABEL,
+    VERSION,
+    VERSION_PEP440,
+    __version__,
+)
 
-__all__ = ["Config", "SpeciesStore", "STRICT_IDS", "score_from_counts"]
-__version__ = "1.0.0-alpha.1"
+__all__ = [
+    "APP_NAME",
+    "Config",
+    "RELEASE_DATE",
+    "RELEASE_LABEL",
+    "SpeciesStore",
+    "STRICT_IDS",
+    "VERSION",
+    "VERSION_PEP440",
+    "__version__",
+    "score_from_counts",
+]

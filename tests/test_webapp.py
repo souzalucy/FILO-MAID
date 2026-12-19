@@ -13,6 +13,7 @@ from filomaid.webapp import (
     extract_state_data,
     reroot_tree,
 )
+from filomaid.version import RELEASE_LABEL, VERSION, VERSION_PEP440
 
 
 LONG_CSV = """species,homologue,phrase
@@ -48,6 +49,8 @@ def test_build_tree_from_long_csv():
         },
     )
     assert payload["ok"]
+    assert payload["version"] == VERSION
+    assert payload["release"] == RELEASE_LABEL
     assert payload["input"]["n_species"] == 4
     assert len(payload["labels"]) == 4
     assert len(payload["result"]["history"]) == 1
@@ -73,6 +76,7 @@ def test_build_tree_from_matrix_csv_uses_dictionary():
         },
     )
     assert payload["ok"]
+    assert payload["version"] == VERSION
     assert payload["input"]["n_species"] == 3
     assert payload["input"]["H"] == 4
     assert len(payload["result"]["history"]) == 1
@@ -217,9 +221,22 @@ def test_http_server_serves_frontend_and_tree_api():
         assert "relations-file" in html
         assert "Logs da reconstrução" in html
         assert "Time-lapse (5 s)" in html
+        assert 'id="app-version"' in html
+        assert "alpha 1.1" in html
 
         with opener.open(base + "/api/health", timeout=5) as response:
-            assert json.loads(response.read())["ok"] is True
+            health = json.loads(response.read())
+        assert health["ok"] is True
+        assert health["version"] == VERSION
+        assert health["release"] == RELEASE_LABEL
+
+        with opener.open(base + "/api/version", timeout=5) as response:
+            version = json.loads(response.read())
+        assert version["ok"] is True
+        assert version["name"] == "FILO MAID"
+        assert version["version"] == VERSION
+        assert version["version_pep440"] == VERSION_PEP440
+        assert version["release"] == RELEASE_LABEL
 
         body = json.dumps(
             {

@@ -18,7 +18,7 @@ import threading
 import webbrowser
 from pathlib import Path
 
-from . import __version__
+from .version import RELEASE_LABEL, VERSION
 from .webapp import build_server
 
 
@@ -122,7 +122,7 @@ def _run_gui(server, url: str, auto_open: bool) -> int:
     tk.Label(
         frame,
         text=(
-            f"Servidor local ativo — versão {__version__}.\n"
+            f"Servidor local ativo — {RELEASE_LABEL} ({VERSION}).\n"
             "A interface abre no navegador. Use o botão abaixo se ela não abrir."
         ),
         justify="left",

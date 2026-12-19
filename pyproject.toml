@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "filomaid"
-version = "1.0.0a1"
+version = "1.1.0a1"
 description = "FILO MAID: representacao estruturada e esparsa por homologos, fusao aglomerativa e modelos filogeneticos por embeddings"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24"]

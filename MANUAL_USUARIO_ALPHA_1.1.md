@@ -1,4 +1,4 @@
-# Manual do usuário — FILO MAID alpha 1.0
+# Manual do usuário — FILO MAID alpha 1.1
 
 **Filogenia Integrada por Linguagem e Ontologia — Modelagem Assistida por
 Inferência de Descrições**
@@ -7,7 +7,7 @@ Inferência de Descrições**
 |---|---|
 | Aplicativo | `filomaid.exe` — aplicativo Windows portátil, com janela de controle (launcher) e interface web local |
 | Pacote de testers | `filomaid-windows.zip` (contém `filomaid.exe`, `LEIA-ME.txt`, os dois arquivos deste manual e a pasta `dados/`) |
-| Versão coberta | **alpha 1.0** (versão interna `1.0.0-alpha.1`; este manual é o documento 1.0 correspondente) |
+| Versão coberta | **alpha 1.1** (versão interna `1.1.0-alpha.1`; este manual é o documento 1.1 correspondente) |
 | Público | testers, pesquisadores e usuários que vão avaliar o aplicativo sem precisar programar |
 | Dados de referência | 29 espécies, 78 homólogos, 1.433 registros de frases em formato longo, 13 caracteres com três estados |
 | Interface | página web servida apenas em `127.0.0.1`, aberta no navegador padrão |
@@ -23,11 +23,13 @@ Inferência de Descrições**
 - "Execução de referência" significa uma execução feita pelo autor deste manual com os dados entregues, para exemplificar números e mensagens. O número exato pode variar com a máquina, a versão do pacote e os parâmetros; o que é garantido é o formato e o significado dos campos descritos.
 - Seções numeradas como "veja 7.2" são referências internas a este manual.
 
-> **Observação sobre o número de versão exibido na janela.** A janela do launcher exibe a versão interna `1.0.0-alpha.1`, que corresponde a esta distribuição **alpha 1.0**. O `LEIA-ME.txt` também usa o rótulo alpha 1.0. Os dois nomes se referem à mesma build de testers.
+> **Observação sobre o número de versão exibido na janela.** A janela do launcher exibe a versão interna `1.1.0-alpha.1`, que corresponde a esta distribuição **alpha 1.1**. O `LEIA-ME.txt` também usa o rótulo alpha 1.1. Os dois nomes se referem à mesma build de testers.
+
+> **Novidades da alpha 1.1.** Esta versão inclui o frontend em rosa pastel com o logo do produto, favicons, correções de exibição dos grupos de opções e o sistema de versionamento (versão exibida na interface, no launcher e em /api/version; histórico em CHANGELOG.md).
 
 ## Sumário
 
-1. Visão geral e a versão alpha 1.0
+1. Visão geral e a versão alpha 1.1
 2. Requisitos, download e instalação
 3. Estrutura do pacote entregue
 4. Primeiro uso: do clique à primeira árvore
@@ -42,7 +44,7 @@ Inferência de Descrições**
 13. Glossário
 14. Apêndices
 
-## 1. Visão geral e a versão alpha 1.0
+## 1. Visão geral e a versão alpha 1.1
 
 ### 1.1 O que é o FILO MAID
 
@@ -68,7 +70,7 @@ A interface é uma página web local. O `filomaid.exe` inicia um servidor HTTP a
 - Alternar entre a **Melhor árvore** e o **Consenso de maioria** (quando disponível), re-enraizar a árvore apenas para visualização e baixar o resultado completo em JSON.
 - Trabalhar totalmente offline com os dados de exemplo entregues.
 
-### 1.3 O que está sob teste nesta alpha 1.0
+### 1.3 O que está sob teste nesta alpha 1.1
 
 Esta é uma versão **alpha** voltada a testers. Os pontos que mais pedem avaliação são:
 
@@ -87,11 +89,11 @@ Esta é uma versão **alpha** voltada a testers. Os pontos que mais pedem avalia
 - O encoder de texto é **leve** (features hash + IDF + SVD e geometria restrita por relação); ele **não é um transformer** nem um modelo semântico de linguagem.
 - Para caracteres binários, a geometria é essencialmente uma reparametrização dos estados 0/1; o ganho da geometria aparece em caracteres com mais estados e na representação da similaridade entre descrições.
 - A fusão aglomerativa é uma heurística legada; seus escores **não são verossimilhanças** e não devem ser comparados numericamente a `log-likelihood` dos modelos A/B.
-- A versão alpha 1.0 não possui um botão de cancelar a execução, nem diagnóstico formal de convergência do MCMC, nem seleção automática de modelo por AIC/BIC. Veja a seção 12 para a lista completa de limitações.
+- A versão alpha 1.1 não possui um botão de cancelar a execução, nem diagnóstico formal de convergência do MCMC, nem seleção automática de modelo por AIC/BIC. Veja a seção 12 para a lista completa de limitações.
 
 ### 1.5 Ficha técnica resumida
 
-| Aspecto | Nesta alpha 1.0 |
+| Aspecto | Nesta alpha 1.1 |
 |---|---|
 | Sistema | Windows, executável portátil (PyInstaller onefile, Python 3.12, NumPy; sem Numba) |
 | Servidor | HTTP local em `127.0.0.1`, porta livre escolhida automaticamente (ou `--port` via linha de comando) |
@@ -187,8 +189,8 @@ O arquivo `filomaid-windows.zip` (aproximadamente 23 MB, conforme a build) cont�
 filomaid-windows/
 ├── filomaid.exe
 ├── LEIA-ME.txt
-├── MANUAL_USUARIO_ALPHA_1.0.html
-├── MANUAL_USUARIO_ALPHA_1.0.md
+├── MANUAL_USUARIO_ALPHA_1.1.html
+├── MANUAL_USUARIO_ALPHA_1.1.md
 └── dados/
     ├── homologos_matriz_presenca.csv
     ├── homologos_frases_para_embedding.csv
@@ -200,8 +202,8 @@ filomaid-windows/
 |---|---:|---|
 | `filomaid.exe` | 23,1 MB | Aplicativo portátil: launcher + servidor local + backend e frontend embutidos |
 | `LEIA-ME.txt` | 2,2 KB | Guia curto de abertura, novidades e primeiro teste (cópia de `LEIA-ME-TESTERS.txt`) |
-| `MANUAL_USUARIO_ALPHA_1.0.html` | ~0,3 MB | Este manual em versão HTML autônoma, para abrir no navegador |
-| `MANUAL_USUARIO_ALPHA_1.0.md` | ~0,2 MB | Este manual em Markdown, para consulta/edição |
+| `MANUAL_USUARIO_ALPHA_1.1.html` | ~0,3 MB | Este manual em versão HTML autônoma, para abrir no navegador |
+| `MANUAL_USUARIO_ALPHA_1.1.md` | ~0,2 MB | Este manual em Markdown, para consulta/edição |
 | `dados/homologos_matriz_presenca.csv` | 4,6 KB | Matriz espécie × homólogo com os dados de referência |
 | `dados/homologos_frases_para_embedding.csv` | 470 KB | Catálogo/observações em formato longo (frases, sujeitos, predicados, estados) |
 | `dados/homologos_relacoes_estados.csv` | 1,4 KB | Metadados revisados das relações entre estados dos 78 homólogos |
@@ -256,7 +258,7 @@ Documento de consulta (não lido pelo aplicativo). Ele explica, homólogo por ho
 
 ## 4. Primeiro uso: do clique à primeira árvore
 
-Este roteiro usa os valores padrão e o arquivo de matriz entregue. É o teste mínimo recomendado para a alpha 1.0.
+Este roteiro usa os valores padrão e o arquivo de matriz entregue. É o teste mínimo recomendado para a alpha 1.1.
 
 ### 4.1 Antes de começar
 
@@ -298,7 +300,7 @@ Este roteiro usa os valores padrão e o arquivo de matriz entregue. É o teste m
 
 ### 5.1 Organização geral
 
-O cabeçalho da página exibe o nome **FILO MAID** e a pílula `representação esparsa por homólogos · alpha 1.0`. Abaixo dele, a página tem duas partes principais:
+O cabeçalho da página exibe o nome **FILO MAID** e a pílula `representação esparsa por homólogos · alpha 1.1`. Abaixo dele, a página tem duas partes principais:
 
 1. **Formulário** (parte de cima): arquivo CSV, método, codificação geométrica, opções do modelo e da busca. Grupos de opções irrelevantes para o método selecionado ficam ocultos.
 2. **Resultados** (parte de baixo, visível após a primeira execução bem-sucedida): cartões de resumo, cartão da árvore com abas **Árvore**, **Logs da reconstrução** e **Time-lapse (5 s)**, e, no modo fusão, o cartão **Fusões selecionadas**.
@@ -914,7 +916,7 @@ Valores internos que **não** aparecem na interface, mas afetam o comportamento 
 
 **Recomendações práticas de reprodução:**
 
-- Guarde a versão do pacote (alpha 1.0), os arquivos de dados, o arquivo de metadados (se usado), todos os valores do formulário e a `seed`. Baixe o JSON de cada execução.
+- Guarde a versão do pacote (alpha 1.1), os arquivos de dados, o arquivo de metadados (se usado), todos os valores do formulário e a `seed`. Baixe o JSON de cada execução.
 - Para comparar duas configurações (por exemplo, mudar uma relação), use **os mesmos** dados, ordem das linhas, demais parâmetros e `seed`. Se for buscar suporte, use mais amostras/replicatas do que o teste de fumaça.
 - Não compare log-verossimilhanças entre A, B (BM/OU) e fusão, nem entre execuções com dimensões, features ou relações diferentes, como se fossem um teste formal de seleção de modelo. O app não implementa AIC/BIC nem teste de hipóteses.
 - Mudar a seed muda a busca, mesmo com dados e opções idênticos; os resultados podem divergir. Isso é esperado em buscas estocásticas.
@@ -1502,8 +1504,8 @@ Use o botão **Abrir no navegador** na janela do FILO MAID ou **Copiar link** e 
 **Posso fechar a janela do FILO MAID enquanto uso a interface?**
 Não. Fechar a janela (ou clicar em **Encerrar**) desliga o servidor local; a interface deixa de responder. Você pode fechar a **aba do navegador** e reabrir com **Abrir no navegador**, desde que a janela do FILO MAID permaneça aberta. Recarregar a página perde os resultados em tela.
 
-**A janela mostra “versão 1.0.0-alpha.1”. É a alpha 1.0?**
-Sim. `1.0.0-alpha.1` é a versão interna do pacote Python e aparece na janela; o pacote de testers, o `LEIA-ME.txt` e este manual usam o rótulo curto **alpha 1.0**. Ao relatar um problema, você pode mencionar os dois rótulos.
+**A janela mostra “versão 1.1.0-alpha.1”. É a alpha 1.1?**
+Sim. `1.1.0-alpha.1` é a versão interna do pacote Python e aparece na janela; o pacote de testers, o `LEIA-ME.txt` e este manual usam o rótulo curto **alpha 1.1**. Ao relatar um problema, você pode mencionar os dois rótulos.
 
 **Preciso de internet ou de instalar algo?**
 Não para o uso normal. O executável já contém o Python, o backend e o frontend; a pasta `dados/` traz os arquivos de exemplo. A interface é local e não há chamadas a CDNs, fontes externas ou serviços de terceiros. O servidor escuta apenas em `127.0.0.1`.
@@ -1850,7 +1852,7 @@ Esta seção reúne as limitações que afetam a interpretação dos resultados.
 - **Time-lapse:** reprodução dos quadros salvos da construção da árvore (5 s por quadro).
 - **Seed:** semente do gerador aleatório; controla a busca estocástica.
 - **JSON:** arquivo de resultado baixado; contém árvore, logs, time-lapse, estatísticas etc.
-- **Alpha 1.0:** designação curta desta distribuição de testes; a versão interna exibida na janela é `1.0.0-alpha.1`.
+- **Alpha 1.1:** designação curta desta distribuição de testes; a versão interna exibida na janela é `1.1.0-alpha.1`.
 
 ## 14. Apêndices
 
@@ -1876,11 +1878,11 @@ Use esta lista como roteiro de teste. Marque cada item como OK, falha ou observa
 | 14 | Dois formatos | Roteiro F (matriz vs. CSV longo) | Mesmos resultados com mesmos parâmetros/seed; `n_records=1433`; CSV longo aceito em A/B | |
 | 15 | Erros | Roteiro G (pelo menos: sem arquivo, longo sem state, relação inválida, numba, min_pair) | Mensagens claras; app continua utilizável após o erro; resultados antigos não são confundidos com sucesso | |
 | 16 | Persistência | Recarregar a página; fechar a aba; reabrir pelo launcher | Resultados perdidos ao recarregar; servidor continua se a janela permanecer; fecha com **Encerrar** | |
-| 17 | Versão | Conferir a versão na janela e o rótulo alpha 1.0 | Janela mostra `1.0.0-alpha.1`; manual/pacote usam alpha 1.0; relato registra os rótulos | |
+| 17 | Versão | Conferir a versão na janela e o rótulo alpha 1.1 | Janela mostra `1.1.0-alpha.1`; manual/pacote usam alpha 1.1; relato registra os rótulos | |
 
 **Como reportar um problema (sugestão):**
 
-- Informe a versão do pacote (alpha 1.0) e, se possível, a string interna exibida na janela (`1.0.0-alpha.1`), o Windows e o navegador.
+- Informe a versão do pacote (alpha 1.1) e, se possível, a string interna exibida na janela (`1.1.0-alpha.1`), o Windows e o navegador.
 - Diga exatamente quais arquivos foram enviados (matriz, CSV longo, metadados, versões editadas) e anexe cópias ou descreva as alterações.
 - Liste os valores do formulário: método, busca, dimensão, seed, metadados, passos, burn-in, bootstrap etc.
 - Escreva os passos para reproduzir, o resultado esperado e o resultado observado.
@@ -1890,7 +1892,7 @@ Use esta lista como roteiro de teste. Marque cada item como OK, falha ou observa
 Modelo curto de relato:
 
 ```text
-Versão: alpha 1.0 (janela: 1.0.0-alpha.1)
+Versão: alpha 1.1 (janela: 1.1.0-alpha.1)
 Arquivo(s): homologos_matriz_presenca.csv; relações padrão
 Opções: método A; busca MCMC; passos 200; burn-in 50; seed 0; embed_dim 128
 Passos: ...
@@ -1947,7 +1949,7 @@ O exemplo acima é uma chamada curta de fumaça; ele não reproduz necessariamen
 | `frontend/styles.css` | Estilos da interface |
 | `filomaid/webapp.py` | Servidor HTTP, parsers de CSV, orquestração, anotação de parsimônia, re-enraizamento, logs e time-lapse |
 | `filomaid/launcher.py` | Janela Tkinter, servidor local em thread, botões, abertura do navegador, encerramento |
-| `filomaid/__init__.py` | Versão interna do pacote (`1.0.0-alpha.1`) |
+| `filomaid/__init__.py` | Versão interna do pacote (`1.1.0-alpha.1`) |
 | `filomaid/geometry.py` | Parser de metadados, encoder geométrico (features, IDF, SVD, sujeitos, relações, normas) |
 | `filomaid/likelihood.py` | Dataset de caracteres, modelo A (CTMC) e modelo B (BM/OU), filtros e verossimilhanças |
 | `filomaid/tree_search.py` | MCMC com PT, ML com annealing, bootstrap, suporte, consenso, conversão para exibição, Newick |
@@ -1977,7 +1979,7 @@ Os arquivos acima foram apenas inspecionados para elaborar o manual; este trabal
 | CSV longo: homólogos com 2 / 3 estados | 65 / 13 |
 | CSV longo: linhas com `note` preenchida | 5 |
 
-**Empacotamento.** O pacote de testers contém `filomaid.exe`, `LEIA-ME.txt`, a pasta `dados/` (4 arquivos) e os dois arquivos deste manual. O script de build atual copia os manuais para a pasta do pacote quando eles estão presentes; a montagem do ZIP é responsabilidade da equipe de build. O executável desta edição identifica-se internamente como versão `1.0.0-alpha.1`.
+**Empacotamento.** O pacote de testers contém `filomaid.exe`, `LEIA-ME.txt`, a pasta `dados/` (4 arquivos) e os dois arquivos deste manual. O script de build atual copia os manuais para a pasta do pacote quando eles estão presentes; a montagem do ZIP é responsabilidade da equipe de build. O executável desta edição identifica-se internamente como versão `1.1.0-alpha.1`.
 
 **Verificações de comportamento nos dados de referência:**
 
@@ -2005,4 +2007,4 @@ powershell -ExecutionPolicy Bypass -File scripts\build_windows_exe.ps1
 
 O pacote entregue aos testers não contém o código-fonte nem o script de build; ele é apenas para consulta e reconstrução pela equipe.
 
-**Data de elaboração deste manual:** 14/12/2026.
+**Data de elaboração deste manual:** 19/12/2026.

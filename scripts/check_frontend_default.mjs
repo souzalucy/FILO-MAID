@@ -106,6 +106,7 @@ try {
         hidden: document.getElementById('results').hidden,
         svg: !!document.querySelector('#tree-container svg'),
         title: document.getElementById('tree-title').textContent,
+        version: document.getElementById('app-version')?.textContent,
         summary: document.getElementById('summary').innerText,
         search: document.getElementById('search-info').innerText.slice(0, 300)
       })`,
@@ -169,6 +170,8 @@ try {
     !finalState.status.startsWith("Concluído") ||
     finalState.hidden ||
     !finalState.svg ||
+    !finalState.version ||
+    !finalState.version.includes("alpha 1.1") ||
     !tabsOk
   ) {
     process.exitCode = 1;
